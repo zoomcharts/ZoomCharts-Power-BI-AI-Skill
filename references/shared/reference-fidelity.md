@@ -1,6 +1,25 @@
 # Reference styling, rich KPIs and supporting controls
 
-Use for reference-led planning, authoring and review. Read current Microsoft card/button metadata when implementing native controls; this recipe does not invent PBIR properties or replace the official authoring workflow.
+Use for appearance planning, authoring and review, with or without a design example. Read current Microsoft card/button metadata when implementing native controls; this recipe does not invent PBIR properties or replace the official authoring workflow.
+
+## Design authority and appearance checks
+
+When a design example is provided, check the saved report against its applicable styling and layout treatments. Where the example leaves a treatment unspecified, or no example is provided, follow explicit user guidance, then the skill's instructions and defaults. Explicit user changes take precedence over the corresponding example or default. Keep the separate analytical contract and canvas authorization rules intact; an example alone does not request its measures, charts or canvas size.
+
+Apply this precedence to every row below. Identify the governing example feature, user direction or skill instruction in the review, and describe what is actually visible. Record an absent element as not applicable with a reason; do not add it merely to satisfy the checklist.
+
+| Area | With a design example | Unspecified treatment or no example | Saved-render check |
+|---|---|---|---|
+| Navigation | Compare shape, proportions, placement, spacing and active state with the example. | Follow user guidance, then the skill's navigation instructions. | Inspect the destinations as a group at whole-page size; a functional row of buttons does not establish the selected tab treatment. |
+| Button spacing | Compare text padding, icon-to-text gaps and overall balance with the example. | Follow user guidance, then content-clearance rules. | Check both text-only and icon-plus-text buttons: visible space above, below and beside content, balanced alignment and no clipping. Do not prescribe fixed dimensions. |
+| KPI surfaces and shading | Compare fills, gradients, shading, borders and depth with the example. | Follow user guidance, then surface-styling instructions. | Inspect the complete layered card. Opaque child cards or backgrounds must not obscure the intended surface; configured shading alone is insufficient. |
+| Chart labels | Compare text, background, opacity, border and rounding with the example. | Follow user guidance, then label instructions. | Review ordinary values, stack totals and segment labels independently, including inherited/customized overrides. No particular background color or border treatment is universal. |
+| KPI supporting text | Compare placement, typography, backgrounds and borders with the example. | Follow user guidance, then KPI-composition instructions. | Review context with the main value and surface. Separate outlined boxes or independent surfaces need a basis in the chosen design. |
+| Actual-versus-target distinction | Compare the selected treatment and color emphasis with the example while checking readability in this chart. | Follow user guidance, then comparison instructions. | Verify separation of the actual rendered fills, overlap and gradients at normal viewing size, including small/similar marks. Different hex codes or legend swatches do not establish distinction. |
+| Priority and category colors | Preserve established meanings in the example where applicable to the new report; do not invent mappings for unrelated categories. | Follow user guidance, then semantic-color instructions. | Compare the same qualified identities across charts/pages and verify native legends against marks. Local legends do not excuse an observed cross-chart identity mismatch. |
+| Completion | Check each applicable outcome against the example feature or explicit user change governing it. | Check each applicable outcome against user guidance, then skill instructions. | An observed mismatch stays failed until corrected and reobserved, or the user explicitly accepts a scoped exception. Technical validation does not close design defects. |
+
+These are checks of the chosen design, not a reusable dark theme, label color, shading requirement or button geometry. For example, a fictional reference with pale borderless labels and one with dark outlined labels require different implementations; both require checking the actual fill and border separately. If a necessary treatment is unsupported, identify the exact limitation and resolve an alternative within user direction rather than silently substituting a default.
 
 ## Separate the two contracts
 
@@ -29,6 +48,8 @@ Implementation sequence: resolve the supported native card's value/reference-lab
 For native rounded surfaces, explicit amount scaling, compact progress tracks and zero-qualifier coverage, use the [scoped supporting-KPI examples](../recipes/native-supporting-kpis.md). Re-resolve native properties against the current Microsoft metadata; these examples do not override the report's design or prescribe universal dimensions.
 
 Review main value, context, track, target, variance and status as one composition at whole-page size, including representative filtered, missing-target and over-target states when authorized. Reconcile arithmetic independently. Neither a populated value nor valid conditional formatting proves reference fidelity. The planning sketch must communicate these roles before implementation; do not claim the current basic KPI renderer supports richer detail without inspecting/extending it and validating the result.
+
+Inspect the native container, inner card and supporting-text surfaces separately, then together. A gradient behind an opaque inner card is not a visible shaded card. Turning off one background does not prove that the effective border, outline or another nested fill is gone. Resolve supported properties and theme/state overrides, validate one real composition, and only then replicate it. With an example, judge these layers against that example; otherwise use user guidance and the skill's surface rules.
 
 ## Native Reset composition recipe
 

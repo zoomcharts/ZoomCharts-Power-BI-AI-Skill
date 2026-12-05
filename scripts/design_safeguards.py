@@ -91,9 +91,12 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
         # Include conditional/theme-inherited icon visibility conservatively. Explicitly hidden icons are excluded.
         icons = objects.get('icon', [])
         has_icon = any(e.get('properties', {}).get('show', {}).get('expr', {}).get('Literal', {}).get('Value') != 'false' for e in icons)
-        if has_text and has_icon:
-            requirements.append((f"{name}/{row['name']}/button-composition", ['icon_text_gap', 'group_centering', 'vertical_alignment', 'clipping'],
-                                 'Inspect the saved icon-plus-text button at intended scale: visible gap, balanced combined group, vertical alignment and no clipping. Review default and authorized hover/focus states.'))
+        if has_text:
+            aspects = ['text_padding', 'group_centering', 'vertical_alignment', 'clipping']
+            if has_icon:
+                aspects.append('icon_text_gap')
+            requirements.append((f"{name}/{row['name']}/button-composition", aspects,
+                                 'Compare with the applicable design example; where unspecified or absent, follow user guidance then skill instructions. Inspect visible text padding on every side, balanced alignment and no clipping; with an icon also inspect the internal gap. Review default and authorized hover/focus states.'))
     # Declared compositions cover separately drawn icons/text or theme-only controls.
     for composition in (plan or {}).get('button_compositions', []):
         if composition.get('page') != name:
@@ -101,7 +104,7 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
         ids = composition.get('visual_ids', [])
         if not composition.get('id') or not ids or not set(ids).issubset({r['name'] for r in rows}):
             emit('error', 'BUTTON_MAPPING', f'{name}: button_compositions needs id and existing visual_ids.'); continue
-        requirements.append((f"{name}/{composition['id']}/button-composition", ['icon_text_gap', 'group_centering', 'vertical_alignment', 'clipping'], 'Inspect the entire saved composite button, its visible gap, alignment and clipping.'))
+        requirements.append((f"{name}/{composition['id']}/button-composition", ['text_padding', 'icon_text_gap', 'group_centering', 'vertical_alignment', 'clipping'], 'Compare the entire saved composite button with the applicable design example, otherwise user guidance then skill instructions; inspect padding, visible internal gap, alignment and clipping.'))
     for outcome_id, aspects, description in requirements:
         outcomes.append(dict(id=outcome_id, outcome=description, saved_fingerprint=digest, aspects=aspects))
         if not delivery:
@@ -116,9 +119,14 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
                 feature_ids = {f.get('id') for f in style.get('features', []) if isinstance(f, dict)}
                 if not feature_ids.issubset(check.get('features_reviewed', [])):
                     emit('error', 'REFERENCE_FEATURE_REVIEW', f'{outcome_id}: review each inventoried feature, including departures.')
+                observations = check.get('reference_observations')
+                if not isinstance(observations, dict) or any(not text(observations.get(fid)) for fid in feature_ids):
+                    emit('error', 'REFERENCE_COMPARISON_MISSING', f'{outcome_id}: reference_observations must compare each inventoried feature with the saved result, including applicable user changes or departures; feature IDs alone are insufficient.')
             if outcome_id.endswith('/button-composition') and ('default' not in check.get('states_reviewed', []) or not text(check.get('state_scope'))):
                 emit('error', 'BUTTON_STATE_REVIEW', f'{outcome_id}: record default in states_reviewed and state_scope explaining reviewed or unavailable hover/focus states; do not interact without authorization.')
-            if outcome_id.endswith('/button-composition') and not text(check.get('gap_observation')):
+            if outcome_id.endswith('/button-composition') and not text(check.get('padding_observation')):
+                emit('error', 'BUTTON_PADDING_NOT_OBSERVED', f'{outcome_id}: describe visible padding above, below and beside content at intended size, compared with the applicable example or user/skill guidance; configured margins alone are insufficient.')
+            if outcome_id.endswith('/button-composition') and 'icon_text_gap' in aspects and not text(check.get('gap_observation')):
                 emit('error', 'BUTTON_GAP_NOT_OBSERVED', f'{outcome_id}: describe the visible gap and combined-group outer clearance in gap_observation; configured margins are insufficient.')
             if outcome_id.endswith('/label-clearance') and not text(check.get('clearance_observation')):
                 emit('error', 'LABEL_CLEARANCE_NOT_OBSERVED', f'{outcome_id}: describe ordinary/total boundary separation and smallest-segment insets or suppression in clearance_observation; note absent roles and scoped exceptions.')

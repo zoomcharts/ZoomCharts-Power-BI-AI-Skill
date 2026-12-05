@@ -39,6 +39,8 @@ the user's scope and report the limitation or obtain the needed size direction.
 
 ## Reference inventory before layout
 
+Use the [design authority and appearance checklist](reference-fidelity.md#design-authority-and-appearance-checks) for every applicable treatment. Compare with the supplied example; for unspecified treatments or no example, use explicit user guidance, then skill instructions/defaults. Explicit user changes override the corresponding reference treatment. Do not convert an example's colors, borders, shading or dimensions into universal defaults.
+
 When a reference is supplied, set `design_reference` to a task-owned source
 description and create `reference_style`. Inventory navigation orientation and
 icons, palette, surfaces, typography, spacing and controls. Record absence when
@@ -96,8 +98,9 @@ each feature, including departures, plus a separate palette outcome. Preserve
 reference navigation orientation, icon use and active states when recorded as
 preserved. Theme JSON and a matching wireframe are not saved-render evidence.
 
-Every icon-plus-text button needs its own composition outcome: a visible gap,
-balanced combined icon/text group, vertical alignment, and no clipping. Use
+Every text button needs its own composition outcome: visible padding above,
+below and beside the text, balanced alignment and no clipping. An icon-plus-text
+button also needs a visible icon-to-text gap and balanced combined group. Use
 supported controls and budget the icon, gap, measured text and outer padding
 together; there is no universal pixel gap. For Reset, retain the icon-left recipe
 in [reference fidelity](reference-fidelity.md). Inspect the saved default state
@@ -105,8 +108,9 @@ and authorized hover/focus states. State unavailable states explicitly; this
 review grants no live-interaction permission. A failed gap remains failed until
 the original outcome is rechecked after correction, including whole-page context.
 
-`review-design.py` discovers saved native action buttons with declared text and
-potentially visible icons. For theme-only or separately drawn compositions, add:
+`review-design.py` discovers saved native action buttons with declared text,
+including text-only buttons and those with explicitly hidden icons. For theme-only
+or separately drawn icon/text compositions, add:
 
 ```json
 "button_compositions": [
@@ -129,8 +133,11 @@ The review emits `required_outcomes` including `<page>/reference-fidelity`,
 Pass records need `id`, `status`, concrete rendered `evidence`, intended `viewport`,
 all emitted `aspects` in `aspects_reviewed`, and `reviewed_fingerprint` copied
 from the current requirement **after observing the current saved render**.
-Reference records also need all inventoried IDs in `features_reviewed`. Button
-records need `states_reviewed` including `default`, and `state_scope` explaining
+Reference records also need all inventoried IDs in `features_reviewed` and a
+`reference_observations` object mapping each feature ID to a concrete comparison
+of the example and saved result, including applicable user changes or justified
+departures. A list of IDs or a generic whole-page pass is insufficient. Button
+records need `padding_observation`, `states_reviewed` including `default`, and `state_scope` explaining
 reviewed or unavailable hover/focus states. Keep an unverified outcome scoped
 with `note`; never call it passed. Existing failed/corrected-outcome rules apply.
 
@@ -148,8 +155,16 @@ they do not guarantee flawless execution.
 
 The shipped `review-design.py` also emits `<page>/<visual>/label-clearance` for applicable column/bar products (and unresolved inherited series types), plus `<page>/slicer-typography` when a page has multiple native slicers. These requirements apply without a design reference. The helper uses shipped Filter identities and warns about conflicting direct/normalized placements and differing explicit slicer sizes. Theme-inherited or equal values remain subject to rendered inspection. Inventory other applicable labels/custom slicers manually; discovery is not exhaustive.
 
-Use the common evidence, viewport, aspects and fingerprint fields above. A passed label outcome additionally needs `clearance_observation`: describe separation of ordinary values/totals from terminal edges and the smallest segment's insets or deliberate suppression; note absent roles and meaningful exceptions. A passed slicer outcome needs `role_comparison`: describe header-to-header and selected-value/date-input appearance, including weight/scaling and any justified hierarchy. A passed button outcome needs `gap_observation`: describe the visible gap and balanced outer clearance of the combined icon/text group. A generic "looks good," property list or successful screenshot capture cannot replace these observations.
+Use the common evidence, viewport, aspects and fingerprint fields above. A passed label outcome additionally needs `clearance_observation`: describe separation of ordinary values/totals from terminal edges and the smallest segment's insets or deliberate suppression; note absent roles and meaningful exceptions. Also compare the effective text/fill/border treatment against the example when provided, otherwise user guidance and skill instructions. A passed slicer outcome needs `role_comparison`: describe header-to-header and selected-value/date-input appearance, including weight/scaling and any justified hierarchy. Every passed button outcome needs `padding_observation` describing visible outer clearance; icon/text compositions additionally need `gap_observation` describing their visible internal gap and balance. A generic "looks good," property list or successful screenshot capture cannot replace these observations.
 
 For a self-contained fictional stack review, an observation could state: "The total is wholly above the stack with visible separation. The broad segment's text and background remain inside with clearance on all sides; the thin segment has no optional label, with its value retained in details." A failed observation would state: "The total crosses the column top; a small segment label touches both boundaries." For slicers: "Both headers share apparent size/weight, and the date entries match the dropdown selection text; headers are deliberately quieter than values." These illustrate evidence content, not universal dimensions, report content or fabricated evidence to copy into a real acceptance record.
 
 Missing, stale or incomplete observations block a delivery pass. Record a scoped `unverified` limitation when inspection is unavailable; an observed failure stays failed until corrected and reobserved. Review at intended whole-page size plus a detail view when needed. The public checker validates evidence completeness/freshness, not pixels or the truth of observations. It grants no interaction permission and cannot guarantee correct agent judgment.
+
+## Failure classification and completion
+
+Carry known failures forward in task-owned acceptance records using `previous_status: "failed"` or `observed_failure: true`; do not erase them when a correction attempt fails. An observation that a required treatment is wrong is `failed`, not `unverified`, even if the remaining diagnosis is uncertain. `unverified` is for an untested state or unavailable inspection, with `unverified_reason` set to `not_tested`, `inspection_unavailable` or `capability_blocker`, plus a scoped `note`. A capability blocker also needs `blocker_evidence` naming the exact product/version or unavailable capability and the supported route that could not complete it. A blocker discovered after an observed failure does not downgrade that failure.
+
+A failed-to-passed correction retains the original outcome, correction, distinct before/after evidence and affected whole-page review. An explicit user-accepted exception must identify the actual instruction and affected scope, then revise the governing requirement openly; do not relabel a mismatch as passed merely because it was disclosed. Do not keep changing unrelated content or seek unnecessary approval for supported corrections within the authorized task.
+
+The public delivery checker reports `delivery_status`: `blocked` for errors, `incomplete` for scoped unverified outcomes, and `ready` only when required recorded reviews pass. In `--delivery` mode exit codes are 1 for blocked, 2 for incomplete, and 0 for ready; non-delivery checks retain their normal error-based exit code. Technical/schema success is separate from design acceptance. Continue supported corrective work; if a genuine capability or permission limit prevents completion, hand off the work explicitly as incomplete, naming what remains. Neither a status field nor complete evidence records prove the truth of a visual judgment.

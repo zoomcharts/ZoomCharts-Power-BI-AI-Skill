@@ -105,11 +105,13 @@ The design review returns `required_outcomes`: stable IDs for page composition,
 separate page typography, temporal/ordered-series treatments, Donut labels, width exceptions, implemented drill paths and actual/target
 treatments. Carry these IDs through corrections and final review. The acceptance
 file has a `checks` list; each entry has `id`, `status` (`passed`, `failed`,
-`unverified`) and concrete `evidence` for passes or a scoped `note` for unverified
-outcomes. Delivery mode requires saved visual mappings and all applicable outcome
+`unverified`) and concrete `evidence` for passes. Unverified outcomes need a scoped
+`note` and `unverified_reason` under the [failure classification and completion rules](design-safeguards.md#failure-classification-and-completion); capability blockers also need specific evidence. Known failures cannot become unverified. Delivery mode requires saved visual mappings and all applicable outcome
 records. A failed outcome remains blocking. Unverified remains a reported
 limitation, never a pass or an unqualified claim of compliance. Ordinary approval
 does not waive agent-created deviations. Explicit user changes remain scoped.
+
+Use the [design authority and appearance checks](reference-fidelity.md#design-authority-and-appearance-checks): compare applicable styling with a provided example; where unspecified or absent, follow explicit user guidance then skill instructions/defaults. Explicit user changes take precedence. The delivery checker's `delivery_status` separates ready, incomplete and blocked results; a zero technical-error count alone is not a completion verdict.
 
 For drill/target implementation, add `configuration_review.runtime_checks`:
 each entry has `visual_id`, `role_counts` (exact supported role names mapped to

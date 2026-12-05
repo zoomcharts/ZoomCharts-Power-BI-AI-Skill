@@ -4,6 +4,8 @@ Read for paired same-unit columns/bars, snapshot/stock trends, or corrections to
 
 ## Supported paired-comparison choices
 
+When a design example is supplied, check the selected comparison's appearance and emphasis against its applicable treatment. Where that treatment is unspecified, or no example is supplied, follow explicit user guidance, then skill comparison instructions/defaults. Explicit user changes take precedence. Readability still needs saved-render evidence: examine both fills against their overlap and actual panel background at normal viewing size, rather than adopting a particular foreground/reference color as a universal solution.
+
 For supplied actual/plan measures, apply the [enforced actual/target planning and delivery contract](enforced-design-contract.md#supplied-actual-and-plan-measures): inspect supported target/reference configurations, illustrate meaningful column target-vs-actual choices before layout, record comparability and justify any line treatment. Generic delegation does not skip this review.
 
 Choose a suitable supported treatment for the report: lipstick charts, reference bands, bullet charts, progress bars, lollipop charts or another configuration that communicates the comparison clearly. Select for analytical meaning and readability; verify mechanisms against the exact ZoomCharts product/version before claiming support. Preserve individual values and measure identity. Lipstick is one option, not the required encoding for every pair.

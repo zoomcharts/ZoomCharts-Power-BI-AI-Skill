@@ -207,13 +207,23 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
         for check in acceptance['checks']:
             if not isinstance(check, dict) or not check.get('id') or check.get('status') not in ('passed','failed','unverified'):
                 raise ValueError('Acceptance checks need an id and passed/failed/unverified status')
+            if 'observed_failure' in check and not isinstance(check['observed_failure'], bool):
+                raise ValueError('observed_failure must be a boolean')
+            known_failure = check.get('previous_status') == 'failed' or check.get('observed_failure') is True
             if check['status']=='failed':
                 emit('error','ACCEPTANCE_FAILED',f"{check['id']}: {check.get('note','Observed requirement failed; correct and recheck before acceptance.')}")
             elif check['status']=='unverified':
                 emit('warning','ACCEPTANCE_UNVERIFIED',str(check['id']))
+                if known_failure:
+                    emit('error', 'FAILURE_DOWNGRADED', f"{check['id']}: an observed failure cannot become unverified; preserve it as failed until corrected and reobserved or the governing requirement is explicitly revised by user instruction.")
+                reason = check.get('unverified_reason')
+                if reason not in ('not_tested', 'inspection_unavailable', 'capability_blocker') or not isinstance(check.get('note'), str) or not check['note'].strip():
+                    emit('error', 'UNVERIFIED_CLASSIFICATION', f"{check['id']}: supply unverified_reason (not_tested, inspection_unavailable or capability_blocker) and a scoped note. Known mismatches remain failed.")
+                if reason == 'capability_blocker' and (not isinstance(check.get('blocker_evidence'), str) or not check['blocker_evidence'].strip()):
+                    emit('error', 'BLOCKER_WITHOUT_EVIDENCE', f"{check['id']}: name the exact unavailable capability/product version and supported route that could not complete the check.")
             elif not isinstance(check.get('evidence'),str) or not check['evidence'].strip():
                 emit('error','ACCEPTANCE_WITHOUT_EVIDENCE',f"{check['id']}: a declared pass needs a concrete observation or evidence reference")
-            if check.get('previous_status') == 'failed' and check['status'] == 'passed':
+            if known_failure and check['status'] == 'passed':
                 fields = ('outcome', 'correction', 'prior_evidence', 'evidence', 'page_evidence')
                 if (any(not isinstance(check.get(k), str) or not check[k].strip() for k in fields) or
                         check.get('prior_evidence', '').strip() == check.get('evidence', '').strip()):
@@ -359,7 +369,10 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
                               for e in body.get('objects', {}).get(setting_check['object'], []) if not e.get('selector')]
                     if setting_check['literal'] not in values:
                         emit('error', 'IMPLEMENTATION_SETTING', f"{vid}: saved {setting_check['object']}.{setting_check['property']} differs from selected mechanism.")
-    return dict(errors=sum(f['level']=='error' for f in findings),warnings=sum(f['level']=='warning' for f in findings),findings=findings,required_outcomes=outcomes,
+    errors = sum(f['level']=='error' for f in findings)
+    unresolved = any(c.get('status') == 'unverified' for c in (acceptance or {}).get('checks', []))
+    delivery_status = ('blocked' if errors else 'incomplete' if unresolved else 'ready') if delivery else 'not_requested'
+    return dict(errors=errors,warnings=sum(f['level']=='warning' for f in findings),delivery_status=delivery_status,findings=findings,required_outcomes=outcomes,
                 limits='Declared plan, optional model-name metadata and PBIR checks only. Model names are not M/DAX validation. Inspect saved renders and exercise only authorized interactions; model semantics, schema, visual versions and licenses have separate checks.')
 
 
@@ -371,7 +384,7 @@ def main():
     if not a.plan and not a.report and not a.acceptance and not a.model_metadata:p.error('Provide --plan, --report, --acceptance and/or --model-metadata')
     try:
         result=review(read(a.plan) if a.plan else None,a.report,read(a.acceptance) if a.acceptance else None,a.control_gap,
-                      read(a.model_metadata) if a.model_metadata else None,a.delivery);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 0
+                      read(a.model_metadata) if a.model_metadata else None,a.delivery);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 2 if result['delivery_status'] == 'incomplete' else 0
     except (ValueError,OSError,KeyError,TypeError) as exc:p.error(str(exc))
 
 
