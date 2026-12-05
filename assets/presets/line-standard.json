@@ -156,7 +156,7 @@
     "series": "For requested stacks resolve the stacked profile, which supplies label/totals styling and bound-series stack assignments. Preserve ordinary automatic widths and base label placement otherwise. Requested mixed or percentage stacks require deliberate overrides and review.",
     "gradients": "Default supported derived-gradient fills; preserve semantic/category colors and explicit treatments. No invented setting for products without this option. Verify contrast and effective fill."
   },
-  "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
+  "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions. Placement is a starting configuration: ordinary column/bar values and additive totals fully outside the terminal edge; optional segment labels fully inside with comfortable insets. Verify smallest marks and headroom after saved layout allocation; omit optional labels or recompose instead of squeezing. Preserve negative, percentage, overlay and line-series semantics.",
   "typographyPolicy": {
     "unit": "pt",
     "responsiveFonts": "on",

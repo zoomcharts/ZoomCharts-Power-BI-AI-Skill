@@ -41,3 +41,7 @@ Required initial bindings: `Category` AND at least one Series role (`ValuesN`, N
 Check category order, continuity/missing data, marker density, units and filtering. This is a categorical chart; do not substitute TimeSeries bindings.
 
 Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.
+
+## Column/bar label clearance
+
+For column/bar series, apply [label placement and clearance](../shared/preferred-defaults.md#columnbar-label-placement-and-clearance) and the [saved acceptance checks](../shared/design-safeguards.md#label-and-control-acceptance). Resolve exact-product placement/fit controls and effective bound-series overrides. Review ordinary values, additive totals and smallest segments after allocating chart chrome; suppress optional interior labels without comfortable insets. Preserve this product's line/area semantics and any deliberate comparison treatment.

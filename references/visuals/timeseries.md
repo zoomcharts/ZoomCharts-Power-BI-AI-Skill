@@ -52,3 +52,7 @@ Apply the [shared acceptance and correction gate](../shared/authoring.md#design-
 ## Opening view and page balance
 
 Check enabled units, initial unit/range, remembered state, aggregation and authorized navigation separately using this product's own schema; do not copy Timeline card names. When an opening-state correction is needed, verify persistence through authorized normal save/close/reopen. A correct period-end query or configured unit does not prove the rendered opening view or live drill behavior. Apply shared typography and bar/column proportions to requested mixed encodings: do not let an enlarged label set or a few oversized columns dominate a wide panel. Correct supported sizing/framing or revise the layout while preserving time semantics.
+
+## Column/bar label clearance
+
+For column/bar series, apply [label placement and clearance](../shared/preferred-defaults.md#columnbar-label-placement-and-clearance) and the [saved acceptance checks](../shared/design-safeguards.md#label-and-control-acceptance). Resolve exact-product placement/fit controls and effective bound-series overrides. Review ordinary values, additive totals and smallest segments after allocating chart chrome; suppress optional interior labels without comfortable insets. Preserve this product's line/area semantics and any deliberate comparison treatment.

@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+from label_control_checks import label_requirements, slicer_requirements
 
 
 def text(value):
@@ -72,6 +73,9 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
     digest = fingerprint(page, rows, {'saved': theme_state, 'reference_style': (plan or {}).get('reference_style'),
                                       'button_compositions': (plan or {}).get('button_compositions', [])})
     requirements = []
+    # These outcomes apply to agent-authored choices even without a reference.
+    requirements.extend(label_requirements(name, rows, emit))
+    requirements.extend(slicer_requirements(name, rows, emit))
     style = (plan or {}).get('reference_style')
     if isinstance(style, dict):
         requirements.append((f'{name}/reference-fidelity', ['navigation', 'palette', 'surfaces', 'typography', 'spacing', 'controls'],
@@ -114,6 +118,12 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
                     emit('error', 'REFERENCE_FEATURE_REVIEW', f'{outcome_id}: review each inventoried feature, including departures.')
             if outcome_id.endswith('/button-composition') and ('default' not in check.get('states_reviewed', []) or not text(check.get('state_scope'))):
                 emit('error', 'BUTTON_STATE_REVIEW', f'{outcome_id}: record default in states_reviewed and state_scope explaining reviewed or unavailable hover/focus states; do not interact without authorization.')
+            if outcome_id.endswith('/button-composition') and not text(check.get('gap_observation')):
+                emit('error', 'BUTTON_GAP_NOT_OBSERVED', f'{outcome_id}: describe the visible gap and combined-group outer clearance in gap_observation; configured margins are insufficient.')
+            if outcome_id.endswith('/label-clearance') and not text(check.get('clearance_observation')):
+                emit('error', 'LABEL_CLEARANCE_NOT_OBSERVED', f'{outcome_id}: describe ordinary/total boundary separation and smallest-segment insets or suppression in clearance_observation; note absent roles and scoped exceptions.')
+            if outcome_id.endswith('/slicer-typography') and not text(check.get('role_comparison')):
+                emit('error', 'SLICER_ROLES_NOT_COMPARED', f'{outcome_id}: describe header-to-header and selection/date-input comparisons in role_comparison; equal numbers alone are insufficient.')
             if check.get('reviewed_fingerprint') != digest:
                 emit('error', 'STALE_DESIGN_REVIEW', f'{outcome_id}: saved page/settings/theme changed or fingerprint absent; review the current saved render again.')
         elif check.get('status') == 'unverified' and not text(check.get('note')):

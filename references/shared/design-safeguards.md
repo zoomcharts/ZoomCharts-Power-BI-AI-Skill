@@ -87,6 +87,9 @@ cues. Judge the visible balance of surfaces, controls and charts together.
 
 ## Separate rendered outcomes
 
+These checks cover the agent's own design/configuration choices whether or not a reference is supplied. Attribute an agent-created defect to those choices; do not describe it as reference fidelity or user approval. Existing rules still apply when a wireframe looks acceptable.
+
+
 Run the public checks, then review actual saved whole pages at intended viewing
 size, comparing the reference and the report at equivalent proportions. Review
 each feature, including departures, plus a separate palette outcome. Preserve
@@ -140,3 +143,13 @@ dimensions and freshness, not pixels, user authorization, contrast or the truth
 of evidence. An inventory cannot prove that all reference features were noticed.
 Rendered observations remain necessary. These safeguards improve consistency;
 they do not guarantee flawless execution.
+
+## Label and control acceptance
+
+The shipped `review-design.py` also emits `<page>/<visual>/label-clearance` for applicable column/bar products (and unresolved inherited series types), plus `<page>/slicer-typography` when a page has multiple native slicers. These requirements apply without a design reference. The helper uses shipped Filter identities and warns about conflicting direct/normalized placements and differing explicit slicer sizes. Theme-inherited or equal values remain subject to rendered inspection. Inventory other applicable labels/custom slicers manually; discovery is not exhaustive.
+
+Use the common evidence, viewport, aspects and fingerprint fields above. A passed label outcome additionally needs `clearance_observation`: describe separation of ordinary values/totals from terminal edges and the smallest segment's insets or deliberate suppression; note absent roles and meaningful exceptions. A passed slicer outcome needs `role_comparison`: describe header-to-header and selected-value/date-input appearance, including weight/scaling and any justified hierarchy. A passed button outcome needs `gap_observation`: describe the visible gap and balanced outer clearance of the combined icon/text group. A generic "looks good," property list or successful screenshot capture cannot replace these observations.
+
+For a self-contained fictional stack review, an observation could state: "The total is wholly above the stack with visible separation. The broad segment's text and background remain inside with clearance on all sides; the thin segment has no optional label, with its value retained in details." A failed observation would state: "The total crosses the column top; a small segment label touches both boundaries." For slicers: "Both headers share apparent size/weight, and the date entries match the dropdown selection text; headers are deliberately quieter than values." These illustrate evidence content, not universal dimensions, report content or fabricated evidence to copy into a real acceptance record.
+
+Missing, stale or incomplete observations block a delivery pass. Record a scoped `unverified` limitation when inspection is unavailable; an observed failure stays failed until corrected and reobserved. Review at intended whole-page size plus a detail view when needed. The public checker validates evidence completeness/freshness, not pixels or the truth of observations. It grants no interaction permission and cannot guarantee correct agent judgment.

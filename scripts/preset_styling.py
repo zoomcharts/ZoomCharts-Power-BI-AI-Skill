@@ -2,6 +2,8 @@
 import copy
 import math
 import re
+import json
+from pathlib import Path
 
 def literal(value):
     if isinstance(value,bool):raw=str(value).lower()
@@ -204,6 +206,25 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
     elif series_treatment not in ('auto','preserve') or series_color:
         raise ValueError('Explicit single-series styling needs one un-split Line, Timeline or TimeSeries measure.')
     if series_color and treatment!='area':raise ValueError('series-color requires an area treatment.')
+    # Materialize placement for ordinary columns too. Existing direct label cards
+    # and normalized slots can otherwise retain a superseded stack treatment.
+    # Respect product-specific schemas and leave line/area placement alone.
+    slug=preset['name'].removesuffix('-standard')
+    caps_path=Path(__file__).resolve().parent.parent/'references'/'capabilities'/f'{slug}.json'
+    caps=json.loads(caps_path.read_text(encoding='utf-8-sig'))['objects'] if caps_path.is_file() else {}
+    for role in series:
+        n=int(role.removeprefix('Values'))
+        series_type=setting(objects,f'series{n}','type') or setting(objects,'seriesDefault',f'type{n}') or setting(objects,'seriesDefault','type')
+        if series_type!='columns':continue
+        groups=('seriesValueLabelsDefault','seriesTotalValueLabelsDefault') if profile=='stacked' else ('seriesValueLabelsDefault',)
+        for group in groups:
+            placement=setting(objects,group,'valueLabelPosition')
+            if placement is None:continue
+            if f'valueLabelPosition{n}' in caps.get(group,{}):
+                put(objects,group,**{f'valueLabelPosition{n}':placement,f'useDefaults{n}':False})
+            direct=group.replace('Default',str(n))
+            if 'valueLabelPosition' in caps.get(direct,{}):
+                put(objects,direct,valueLabelPosition=placement)
     if preset.get('name') in ('combo-standard','combo-bar-standard','timeline-standard','timeseries-standard'):
         radius=0 if profile=='stacked' else 8
         for role in series:
@@ -222,6 +243,7 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
         if setting(objects,'legend','show') is True:
             put(objects,'legend',position='bottom')
     result['resolution']={'labelSeriesPolicy':label_series,'labelledSeries':labelled,'profile':profile,'legend':setting(objects,'legend','show'),
+        'labelClearanceReview':'Ordinary values/additive totals outside the terminal edge; optional segment labels fully inside with breathing room. Review smallest marks after save at intended page scale; automatic omission and placement settings are not proof.',
         'seriesTreatment':treatment,'seriesColor':series_color,
         'legendReason':decision,'legendException':legend_reason,'boundComparableSeries':series,'categoricalSplit':categorical,
         'limits':'Resolved configuration only; validate schema/model and review the rendered report. Existing overrides and generated series still need reconciliation.'}
