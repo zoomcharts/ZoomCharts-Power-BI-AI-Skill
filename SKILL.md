@@ -2,7 +2,7 @@
 name: zoomcharts-powerbi
 description: Plan, build and improve interactive Power BI reports with ZoomCharts visuals on top of Microsoft Power BI authoring. Offer meaningful chart configuration choices before page-switching wireframes, proactively enrich supporting data, configure and validate PBIR/PBIP, and explain licensing. Default to Filter variants; use Pin only when explicitly requested.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # ZoomCharts Power BI
@@ -14,6 +14,8 @@ Apply the [enforced planning, composition and delivery contract](references/shar
 Build useful, modern reports that people explore through charts. Start from the user's question and data, design a connected exploration journey, then choose supported features that add context or reveal a useful relationship. Attractive styling and correct bindings both matter; neither replaces accurate measures or understandable interactions.
 
 Use the installed Microsoft Power BI report authoring workflow for requirements, PBIR/PBIP, host validation, preview and report transport. Use its semantic-model workflow for model and DAX changes. Keep Microsoft plugin files unmodified. Follow task permissions and the host environment's supported Desktop/capture workflow; this skill grants no publishing, installation or live-interaction permission. Complete supported work and name exact unavailable capabilities.
+
+Before screen capture or Desktop control, apply the [Desktop permission and fallback workflow](references/shared/authoring.md#desktop-permission-and-fallback): request scoped permission unless already granted, reuse it within scope, and continue supported work with focused questions and manual steps if access is declined or unavailable. Report unverified outcomes accurately.
 
 Read [required planning and presentation behavior](references/shared/required-behavior.md) before planning, building or reviewing. It governs the per-visual configuration audit, conversation evidence before build, staged option cards, visible wireframe delivery, exclusive Donut category identification, Reset Filters placement and evidence-based acceptance. Read only the additional references needed for the current operation. Before delivering cards or wireframes, apply [host presentation and selection](references/shared/host-presentation.md): retain the supported in-conversation route in Codex; in Claude Code desktop use its HTML Browser preview and copy-selection fallback when direct conversation messaging is unavailable.
 

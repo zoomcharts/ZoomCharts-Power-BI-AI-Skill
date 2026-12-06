@@ -32,7 +32,11 @@ need a working Power BI host.
 
 ## Updates
 
-Version **1.0.0** introduces notification-only update checks for standalone Codex and Claude Code installations. On first use in a task, the assistant checks published version metadata; successful checks are cached for 24 hours. It continues using the installed skill and never installs updates automatically. This depends on the assistant following the startup instruction. See [update-check behavior and controls](references/shared/updates.md) and [manual updates](INSTALL.md#updating-or-removing-a-local-installation).
+Version **1.1.0** makes Map and Shape Map category-icon previews self-contained: map symbols and matching legend symbols use embedded SVG geometry without an external icon library. Preview checks now require the defining symbols to be visible, rather than accepting a populated map container alone.
+
+It also adds a [Desktop permission and fallback workflow](references/shared/authoring.md#desktop-permission-and-fallback). The assistant requests scoped screen/control permission when needed, reuses authorization already granted, and continues supported work with focused questions and precise manual steps if access is declined or unavailable. Checks requiring missing access remain unverified. This guidance applies across hosts with the required capabilities; it does not supply Desktop tools or bypass host approval gates.
+
+Notification-only update checks introduced in 1.0.0 remain available for standalone Codex and Claude Code installations. On first use in a task, the assistant checks published version metadata; successful checks are cached for 24 hours. It continues using the installed skill and never installs updates automatically. This depends on the assistant following the startup instruction. See [update-check behavior and controls](references/shared/updates.md) and [manual updates](INSTALL.md#updating-or-removing-a-local-installation).
 
 ## Compatibility and scope
 

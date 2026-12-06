@@ -41,8 +41,6 @@
 #zc-feature-gallery .fc-round-icon{position:absolute;width:24px;height:24px;display:grid;place-items:center;transform:translate(-50%,-50%);color:var(--fc-bg)}
 #zc-feature-gallery .fc-round-icon svg{width:23px;height:23px;stroke-width:1.75}
 #zc-feature-gallery .fc-round-icon.fc-light-slice{color:var(--fc-fg)}
-#zc-feature-gallery .fc-node-icon{width:100%;height:100%;display:grid;place-items:center;color:var(--fc-fg)}
-#zc-feature-gallery .fc-node-icon svg{width:20px;height:20px;stroke-width:1.75}
 @media(max-width:600px){#zc-feature-gallery .fc-grid{grid-template-columns:1fr;gap:16px}#zc-feature-gallery .fc-grid>article:last-child:nth-child(odd){grid-column:auto;width:100%}#zc-feature-gallery .fc-heading{padding:19px 20px 0}#zc-feature-gallery .fc-content{padding-left:20px;padding-right:20px}}
 @media(pointer:coarse){#zc-feature-gallery button{min-height:44px}}
 

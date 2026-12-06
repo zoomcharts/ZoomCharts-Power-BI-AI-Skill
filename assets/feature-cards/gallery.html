@@ -33,7 +33,16 @@ __WATERFALL_FEATURE_SKETCHES__
 __TIMELINE_FEATURE_SKETCHES__
 __NETWORK_FEATURE_SKETCHES__
 __ADDITIONAL_FEATURE_SKETCHES__
-const featureIcon=(x,y,name,size=22)=>`<foreignObject x="${x-size/2}" y="${y-size/2}" width="${size}" height="${size}"><div xmlns="http://www.w3.org/1999/xhtml" class="fc-node-icon"><i data-lucide="${name}" aria-hidden="true"></i></div></foreignObject>`;
+// Self-contained Map symbols: no host-injected icon library, font or network request.
+const mapIconGeometry={
+ 'building-2':'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/>',
+ 'wrench':'<path d="M14 4a6 6 0 0 0-7 8L2 17a3 3 0 0 0 5 5l6-6a6 6 0 0 0 7-8l-4 4-4-4 4-4Z"/>',
+ 'globe':'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/>'
+};
+const featureIcon=(x,y,name,size=22)=>{
+ if(!mapIconGeometry[name])throw new Error('Unknown Map preview icon: '+name);
+ return `<svg data-map-icon="${name}" x="${x-size/2}" y="${y-size/2}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:var(--fc-fg);flex-shrink:0" aria-hidden="true">${mapIconGeometry[name]}</svg>`;
+};
 function mapSketch(f,on,w){const g=data.map,sx=w/320,zoom=f.preview==='map-cluster'&&!on;let s=`<defs><clipPath id="clip-${f.id}"><rect width="${w}" height="180"/></clipPath></defs><g clip-path="url(#clip-${f.id})">`;
 const geo=zoom?g.zoom:g.overview;geo.paths.forEach(p=>s+=`<path d="${p.d}" transform="scale(${sx},.9375)" fill="var(--fc-${f.preview==='map-filter'&&on&&p.id==='LVA'?'ref':'land'})" stroke="var(--fc-bound)" stroke-width=".8"/>`);
 if(f.preview==='map-reach'&&on)g.reaches.forEach(p=>s+=`<path d="${p}" transform="scale(${sx},.9375)" fill="var(--fc-a)" fill-opacity=".15" stroke="var(--fc-a)"/>`);
@@ -94,7 +103,7 @@ data.features.forEach(f=>{
   waterfallCardLegend(f,lg);
   pointCardLegend(f,lg);
   mapCardLegend(f,lg);
-  if(f.preview==='map-icons'){lg.hidden=false;lg.innerHTML=(data.preview_data.category_labels||['Basic','Extended','Full service']).map((name,i)=>`<span style="display:inline-flex;align-items:center;gap:5px"><i data-lucide="${['building-2','wrench','globe'][i]}" aria-hidden="true"></i>${esc(name)}</span>`).join('');}
+  if(f.preview==='map-icons'){lg.hidden=false;lg.innerHTML=(data.preview_data.category_labels||['Basic','Extended','Full service']).map((name,i)=>`<span style="display:inline-flex;align-items:center;gap:5px">${featureIcon(10,10,['building-2','wrench','globe'][i],20)}${esc(name)}</span>`).join('');}
   if(globalThis.lucide)lucide.createIcons({icons:lucide.icons||lucide,root:el,attrs:{width:20,height:20}});
  }updates.push(update);
  const selectionPrompt=data.mode==='gallery'?`I am interested in "${f.title}" (${product} Filter; option ID: ${f.id}). Explain its prerequisites and how it could fit my use case. This interest alone does not authorize report changes.`:`I choose "${f.title}" (${product} Filter; option ID: ${f.id}) for "${data.question||'this chart'}" (${data.decision_stage||'gallery'} decision). Carry its defining configuration into the wireframe and final report.`;
