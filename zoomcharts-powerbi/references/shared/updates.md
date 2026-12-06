@@ -83,6 +83,12 @@ Do not modify host settings or persist an environment preference without the
 user's instruction. A restricted environment can use `--no-cache` or skip
 checking. Do not fall back to writing cache files into a project.
 
+The repository publishes this stable endpoint outside its dedicated installable
+`zoomcharts-powerbi/` subfolder so existing installations keep finding updates.
+The root public manifest and packaged `references/catalog/release.json` must
+match. Installation selects the subfolder; installed paths do not gain another
+nesting level.
+
 ## Updating an installation
 
 An update notification grants no installation permission. If the user asks to

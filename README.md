@@ -4,7 +4,7 @@ An AI workflow for planning, building and reviewing interactive Power BI reports
 
 Use it to choose charts for a business question, plan exploration and drill paths, prepare supporting data, configure visuals in PBIR/PBIP projects and review the resulting report. New visuals default to Filter variants; Pin variants are used when explicitly requested.
 
-Report pages use **1920 × 1080** unless you specifically request another size or explicitly permit canvas-size adjustments. Reference-led work inventories defining design features and palette roles, then reviews their saved appearance and icon/text button composition separately. See the distributed [design safeguards](references/shared/design-safeguards.md) for the checks and their limits.
+Report pages start at **1920 × 1080**. If the assistant proposes another size, it explains why, asks permission for the exact dimensions and waits for your explicit agreement. A size you already requested needs no repeated approval. Reference-led work inventories defining design features and palette roles, then reviews their saved appearance and icon/text button composition separately. See the distributed [design safeguards](zoomcharts-powerbi/references/shared/design-safeguards.md) for the checks and their limits.
 
 ## Get started
 
@@ -32,11 +32,25 @@ need a working Power BI host.
 
 ## Updates
 
+### Version 3.0.0
+
+The installable skill now lives in the dedicated `zoomcharts-powerbi/` repository subfolder, so the standard installer can copy it whole without including repository user guides. Installed folder names and skill-relative paths remain unchanged. The public update manifest stays at its existing address for older installations; its contents match the packaged manifest. Before distributing a release, run `python -B zoomcharts-powerbi/scripts/check-examples.py` from the repository root to preflight both shipped Graph option examples.
+
+Graph group styling and opening scope have separate runnable option examples, each checked independently. The Filter validator reports the snapshot version and saved version evidence per visual. Version differences or unavailable markers produce a notice while familiar checks continue. Unfamiliar settings remain incomplete, as do metadata-dependent conflicts without matching version evidence, rather than being presented as confirmed visual errors. Independent structural errors still fail. Saved version markers do not prove the currently running visual version; appearance and interactions require host review. See the distributed [coverage guidance](zoomcharts-powerbi/references/shared/version-coverage.md).
+
+The assistant must specifically ask permission for an agent-proposed page-size change and wait for agreement to the proposed dimensions. User-requested sizes need no repeated approval. Other chart-count, bar-width and layout rules are unchanged. Existing adjustment records need the actual question, reply and approved dimensions; the helper checks record consistency, not conversation authenticity.
+
+Updates the skill's copyright and permitted-use notice: the skill accompanies a ZoomCharts Drill Down Visuals license; unchanged noncommercial sharing retains the notices and terms, while commercial distribution, resale and sublicensing require prior written ZoomCharts consent. Existing modification restrictions remain. The restrictions apply to the skill itself and do not prohibit commercial reports within applicable product licenses.
+
+Breadcrumbs are now a report-wide on/off choice across all charts that support them, with mixtures allowed only on explicit user instruction. Prefer off throughout when space is limited; preserve usable native drill cues. The distributed [breadcrumb policy](zoomcharts-powerbi/references/shared/breadcrumb-policy.md) covers planning, space assessment, scoped exceptions and saved opening/drill-state review. The shipped review helper discovers supported Filter products from capability metadata, flags mixed saved settings and policy mismatches, keeps inherited/expression-driven settings unknown, and requires a fresh breadcrumb review record at delivery. Static checks do not prove plot readability, working navigation or the truth of user evidence; unknown products and unavailable host states need manual inspection or an explicit unverified result.
+
+This is a major version because commercial redistribution permissions are narrower and saved-report delivery checks add `report/breadcrumb-review`. Existing acceptance records need the new outcome, with actual evidence or a scoped unverified limitation. The update does not edit existing reports automatically.
+
 ### Version 2.0.0
 
 Resolves applicable defaults before the first wireframe and carries the same decision into preset generation and saved-report review. Eligible single unsplit Line, Timeline and TimeSeries charts start as areas. An agent-authored column setting, repeated plan or ordinary wireframe approval cannot authorize its own exception. User-selected treatments, independently pre-existing styling and demonstrated constraints remain supported with scoped source evidence.
 
-The distributed [default policy and portable examples](references/shared/default-policy.md) explain the new `resolve-defaults.py` step, missing/stale record checks, `resolve-preset.py --plan/--panel-id` and standalone exception input. Saved checks now cover columns as well as lines and detect changed series context. Existing task plans may need a default-resolution record; `preserve` and explicit non-area treatments need provenance. Other defaults retain their own checks. These safeguards check declared facts and consistency; they cannot authenticate quotes, inspect pixels, grant permissions or guarantee agent behavior.
+The distributed [default policy and portable examples](zoomcharts-powerbi/references/shared/default-policy.md) explain the new `resolve-defaults.py` step, missing/stale record checks, `resolve-preset.py --plan/--panel-id` and standalone exception input. Saved checks now cover columns as well as lines and detect changed series context. Existing task plans may need a default-resolution record; `preserve` and explicit non-area treatments need provenance. Other defaults retain their own checks. These safeguards check declared facts and consistency; they cannot authenticate quotes, inspect pixels, grant permissions or guarantee agent behavior.
 
 This is a major version because planning preflight now requires a resolution record for eligible panels, and previously accepted unproven `preserve`/non-area resolver calls must supply exception provenance. Migrate task inputs using the documented resolution step; do not silently relabel old agent decisions as user instructions. The update does not edit existing reports automatically.
 
@@ -46,19 +60,19 @@ Adds portable saved-report review gates for icon backgrounds, supported derived-
 
 Palette, category-highlight, semantic and conditional-formatting colors are base colors; the supported gradient remains a separate effect on each resolved color. Review checks require observations for ordinary, highlighted and conditionally colored marks when present, reasons for absent cases and the scope of inspected dynamic states. Unsupported color/gradient combinations must be evidenced and resolved explicitly.
 
-The distributed [surface guidance and checker](references/shared/design-safeguards.md#icon-gradient-and-map-surface-outcomes) require separate observations and current saved-state fingerprints. Automatic discovery uses bundled product capabilities, with a manual icon inventory for other surfaces. These checks validate record completeness and configuration candidates; they do not inspect pixels, grant interaction permissions or guarantee visual judgment.
+The distributed [surface guidance and checker](zoomcharts-powerbi/references/shared/design-safeguards.md#icon-gradient-and-map-surface-outcomes) require separate observations and current saved-state fingerprints. Automatic discovery uses bundled product capabilities, with a manual icon inventory for other surfaces. These checks validate record completeness and configuration candidates; they do not inspect pixels, grant interaction permissions or guarantee visual judgment.
 
-Version **1.1.1** keeps Cartesian axis height at the **20 px skill default**. Wrapped labels and speculative spacing no longer justify a larger axis band. Additional height is allowed only when necessary legend items demonstrably cannot fit on one readable line, using the minimum space required. Independent legend-height controls are preferred where available; axis width is kept separate. The distributed [axis-height rule](references/shared/preferred-defaults.md#axis-height-and-legend-overflow), Combo-family recipe and saved-render review carry the guidance and acceptance checks.
+Version **1.1.1** keeps Cartesian axis height at the **20 px skill default**. Wrapped labels and speculative spacing no longer justify a larger axis band. Additional height is allowed only when necessary legend items demonstrably cannot fit on one readable line, using the minimum space required. Independent legend-height controls are preferred where available; axis width is kept separate. The distributed [axis-height rule](zoomcharts-powerbi/references/shared/preferred-defaults.md#axis-height-and-legend-overflow), Combo-family recipe and saved-render review carry the guidance and acceptance checks.
 
 Version **1.1.0** makes Map and Shape Map category-icon previews self-contained: map symbols and matching legend symbols use embedded SVG geometry without an external icon library. Preview checks now require the defining symbols to be visible, rather than accepting a populated map container alone.
 
-It also adds a [Desktop permission and fallback workflow](references/shared/authoring.md#desktop-permission-and-fallback). The assistant requests scoped screen/control permission when needed, reuses authorization already granted, and continues supported work with focused questions and precise manual steps if access is declined or unavailable. Checks requiring missing access remain unverified. This guidance applies across hosts with the required capabilities; it does not supply Desktop tools or bypass host approval gates.
+It also adds a [Desktop permission and fallback workflow](zoomcharts-powerbi/references/shared/authoring.md#desktop-permission-and-fallback). The assistant requests scoped screen/control permission when needed, reuses authorization already granted, and continues supported work with focused questions and precise manual steps if access is declined or unavailable. Checks requiring missing access remain unverified. This guidance applies across hosts with the required capabilities; it does not supply Desktop tools or bypass host approval gates.
 
-Notification-only update checks introduced in 1.0.0 remain available for standalone Codex and Claude Code installations. On first use in a task, the assistant checks published version metadata; successful checks are cached for 24 hours. It continues using the installed skill and never installs updates automatically. This depends on the assistant following the startup instruction. See [update-check behavior and controls](references/shared/updates.md) and [manual updates](INSTALL.md#updating-or-removing-a-local-installation).
+Notification-only update checks introduced in 1.0.0 remain available for standalone Codex and Claude Code installations. On first use in a task, the assistant checks published version metadata; successful checks are cached for 24 hours. It continues using the installed skill and never installs updates automatically. This depends on the assistant following the startup instruction. See [update-check behavior and controls](zoomcharts-powerbi/references/shared/updates.md) and [manual updates](INSTALL.md#updating-or-removing-a-local-installation).
 
 ## Compatibility and scope
 
-The report workflow was developed in a Windows Codex environment with Microsoft's Power BI authoring tooling. Claude Code desktop has an HTML Browser-preview route with copy-selection fallback; users paste and send their choice in chat. Codex retains its existing in-conversation route. See [host presentation](references/shared/host-presentation.md) for behavior and outcome checks. End-to-end Claude desktop operation and clean-machine installations have not been certified by this project.
+The report workflow was developed in a Windows Codex environment with Microsoft's Power BI authoring tooling. Claude Code desktop has an HTML Browser-preview route with copy-selection fallback; users paste and send their choice in chat. Codex retains its existing in-conversation route. See [host presentation](zoomcharts-powerbi/references/shared/host-presentation.md) for behavior and outcome checks. End-to-end Claude desktop operation and clean-machine installations have not been certified by this project.
 
 The files use an agent-skill structure: `SKILL.md` plus supporting resources. Another AI host may be able to read that structure, but needs equivalent filesystem, execution, model and preview capabilities to complete the workflow. Copying instructions into a chat does not provide those tools. See [platform requirements](PREREQUISITES.md#platforms-and-other-ai-applications).
 
@@ -68,11 +82,12 @@ Installing this skill does not install Power BI Desktop, Microsoft authoring too
 
 | Path | Purpose |
 | --- | --- |
-| `SKILL.md` | Entry point and workflow routing |
-| `agents/` | Host presentation metadata |
-| `assets/` | Planning illustrations, presets and examples |
-| `references/` | Visual guides, capability metadata and supporting guidance |
-| `scripts/` | Lookup, planning and validation helpers |
+| `zoomcharts-powerbi/SKILL.md` | Installable entry point and workflow routing |
+| `zoomcharts-powerbi/agents/` | Host presentation metadata |
+| `zoomcharts-powerbi/assets/` | Planning illustrations, presets and examples |
+| `zoomcharts-powerbi/references/` | Visual guides, capability metadata and supporting guidance |
+| `zoomcharts-powerbi/scripts/` | Lookup, planning and validation helpers |
+| `references/catalog/release.json` | Public update manifest at the stable address used by existing installations |
 
 Keep the complete skill structure when installing. The repository contains public skill resources and user guides. Local development helpers, experiment records and generated outputs are kept outside it.
 
@@ -82,4 +97,4 @@ Microsoft's Power BI authoring workflows remain separate and unmodified. Start w
 
 ZoomCharts visuals and Microsoft products have their own licensing and access requirements. Sharing these skill files does not transfer commercial entitlements. Consult [ZoomCharts licensing](https://www.zoomcharts.com/en/microsoft-power-bi-custom-visuals/pricing/) for current terms.
 
-The skill is copyrighted by ZoomCharts. You may use it and share complete, unchanged copies with the notices and terms included. Modification and distribution of modified copies require prior written permission. See [Copyright and permitted use](SKILL.md#copyright-and-permitted-use) for the full terms; reports you create are not subject to these skill restrictions.
+This skill is copyrighted by ZoomCharts and provided as a companion to a ZoomCharts Drill Down Visuals license. Noncommercial sharing of complete, unchanged copies is permitted with all notices and terms included. Commercial distribution, resale, sublicensing, modification and distribution of modified copies require prior written consent from ZoomCharts. These restrictions apply to the skill itself; reports created with it remain subject to the applicable product licenses. See [Copyright and permitted use](zoomcharts-powerbi/SKILL.md#copyright-and-permitted-use) for the full terms.

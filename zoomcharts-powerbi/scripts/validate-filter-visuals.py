@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 from visual_catalog import SKILL, registry, resolve, read
 import donut_checks
+import version_coverage
 
 
 def load_script(filename, name):
@@ -48,17 +49,18 @@ def load_snapshots(specifications):
     return result
 
 
-def check_bindings(visual, cap, emit, where):
+def check_bindings(visual, cap, emit, where, metadata_exact=True):
     state = visual.get('query', {}).get('queryState', {})
     roles = {r['name']: r for r in cap['dataRoles']}
     counts = {role: len(state.get(role, {}).get('projections', [])) for role in roles}
-    if not any(counts.values()):
+    if not any(binding.get('projections') for binding in state.values()):
         emit('error', where, 'No populated data roles.')
     display_names = {}
     native_expressions = {}
     for role, binding in state.items():
         if role not in roles:
-            emit('error', where, f'Unknown role {role!r} for this product.')
+            emit('incomplete', where,
+                 f'Role {role!r} is absent from the reference metadata; verify against the saved visual version before changing it.')
         for projection in binding.get('projections', []):
             query_ref = projection.get('queryRef')
             display_name = projection.get('displayName')
@@ -78,7 +80,7 @@ def check_bindings(visual, cap, emit, where):
             if 'queryRef' in field or 'nativeQueryRef' in field:
                 emit('error', where, f'{role}: query references must be siblings of field.')
             if roles.get(role, {}).get('kind') == 'Grouping' and any(k in field for k in ('Measure', 'Aggregation')):
-                emit('error', where, f'{role}: declared Grouping role requires a grouping column/hierarchy, not a measure expression.')
+                emit('error' if metadata_exact else 'incomplete', where, f'{role}: reference declares a Grouping role requiring a grouping column/hierarchy, not a measure expression.')
     conditions = [c for m in cap.get('dataViewMappings', []) for c in m.get('conditions', [])]
     if conditions:
         def fits(condition):
@@ -86,7 +88,7 @@ def check_bindings(visual, cap, emit, where):
                        counts.get(role, 0) <= limits.get('max', math.inf)
                        for role, limits in condition.items())
         if not any(fits(c) for c in conditions):
-            emit('error', where, 'Role cardinalities do not satisfy any declared mapping condition.')
+            emit('error' if metadata_exact else 'incomplete', where, 'Role cardinalities do not satisfy any reference mapping condition; matching version metadata is needed to confirm a version-dependent conflict.')
     else:
         emit('incomplete', where, 'No mapping cardinality conditions supplied; evaluate dataViewMappings with base tooling.')
     # Conditional mapping limits often allow an empty visual. They do not establish
@@ -141,15 +143,7 @@ def literal(value):
 def formatting_schemas(visual, cap):
     """Select explicit exact-version supplements; never relabel the base snapshot."""
     schemas = dict(cap.get('objects', {}))
-    raw_versions = set()
-    for entry in visual.get('objects', {}).get('license', []):
-        if entry.get('selector'):
-            continue
-        raw = entry.get('properties', {}).get('lastVersionUsed', {}).get('expr', {}).get('Literal', {}).get('Value')
-        if isinstance(raw, str):
-            match = re.fullmatch(r"'v?(\d+\.\d+\.\d+\.\d+)'", raw)
-            if match:
-                raw_versions.add(match[1])
+    raw_versions, unresolved = version_coverage.saved_versions(visual)
     saved_version = next(iter(raw_versions)) if len(raw_versions) == 1 else None
     used = []
     for extension in cap.get('objectSchemaExtensions', []):
@@ -157,7 +151,7 @@ def formatting_schemas(visual, cap):
         if extension['visualGuid'] != cap['visualGuid']:
             continue
         # Conflicting saved version markers must not establish a supplement.
-        if len(raw_versions) > 1 or version not in (saved_version, cap.get('sourcePackageVersion')):
+        if unresolved or len(raw_versions) > 1 or version != (saved_version or cap.get('sourcePackageVersion')):
             continue
         for group, properties in extension['objects'].items():
             if group not in schemas:
@@ -194,7 +188,9 @@ def resolve_theme_color(expression, effective_theme):
     return '#' + ''.join(f'{c:02X}' for c in adjusted)
 
 
-def check_formatting(visual, cap, emit, where, effective_theme=None, theme_resolutions=None):
+def check_formatting(visual, cap, emit, where, effective_theme=None, theme_resolutions=None, metadata_exact=None):
+    if metadata_exact is None:
+        metadata_exact = version_coverage.coverage(visual, cap)['status'] == 'matches_saved_marker'
     schemas, extensions = formatting_schemas(visual, cap)
     legend_type = schemas.get('legend', {}).get('displayMode', {}).get('type', {})
     inline_supported = any(option.get('value') == 'inline' for option in legend_type.get('enumeration', []))
@@ -209,9 +205,14 @@ def check_formatting(visual, cap, emit, where, effective_theme=None, theme_resol
             continue
         for entry in entries:
             for prop, expression in entry.get('properties', {}).items():
+                if group == 'license' and prop == 'lastVersionUsed':
+                    # Internal version evidence is classified in versionCoverage;
+                    # missing/malformed markers alone must not fail formatting.
+                    continue
                 spec = schema.get(prop)
                 if spec is None:
-                    emit('error', f'{where}:{group}.{prop}', f'Undeclared formatting property {group}.{prop}.')
+                    emit('incomplete', f'{where}:{group}.{prop}',
+                         f'Formatting property {group}.{prop} is absent from the reference metadata; verify matching metadata before removing or replacing it.')
                     continue
                 if cap.get('visualId') == 'donut':
                     original_expression = expression
@@ -240,7 +241,7 @@ def check_formatting(visual, cap, emit, where, effective_theme=None, theme_resol
                         if isinstance(expression.get('expr'), dict) and 'Literal' not in expression['expr']:
                             emit('incomplete', f'{where}:{group}.{prop}', f'{group}.{prop}: computed fill requires full schema/model verification.')
                         else:
-                            emit('error', f'{where}:{group}.{prop}', f'{group}.{prop}: expected solid.color expression.')
+                            emit('error' if metadata_exact else 'incomplete', f'{where}:{group}.{prop}', f'{group}.{prop}: reference expects solid.color expression.')
                         continue
                     expression = solid['color']
                 raw = expression.get('expr', {}).get('Literal', {}).get('Value')
@@ -260,7 +261,7 @@ def check_formatting(visual, cap, emit, where, effective_theme=None, theme_resol
                 try:
                     value = literal(raw)
                 except (ValueError, TypeError, AttributeError):
-                    level = 'error' if cap.get('visualId') == 'donut' else 'incomplete'
+                    level = 'error' if metadata_exact and cap.get('visualId') == 'donut' else 'incomplete'
                     emit(level, f'{where}:{group}.{prop}', f'{group}.{prop}: literal encoding not covered.')
                     continue
                 numeric = type(value) in (float, int) and math.isfinite(value)
@@ -288,7 +289,9 @@ def check_formatting(visual, cap, emit, where, effective_theme=None, theme_resol
                         emit('warning', f'{where}:{group}.{prop}',
                              f'Desktop numeric enum representation {raw!r} matches declared string {matched!r}; source unchanged.')
                 if invalid:
-                    emit('error', f'{where}:{group}.{prop}', f'Invalid type/enum for {group}.{prop}.')
+                    emit('error' if metadata_exact else 'incomplete', f'{where}:{group}.{prop}',
+                         f'Type/enum conflicts with reference metadata for {group}.{prop}.' +
+                         ('' if metadata_exact else ' Confirm with matching version metadata before changing the setting.'))
                 elif not (numeric_font or text_font or solid_fill or
                           any(k in typ for k in ('bool', 'integer', 'numeric', 'text', 'enumeration'))):
                     emit('incomplete', f'{where}:{group}.{prop}', f'{group}.{prop}: complex property type requires full schema verification.')
@@ -344,6 +347,7 @@ def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=
     sorting_approaches = set()
     schema_extensions = []
     theme_resolutions = []
+    version_records = []
     checked = {}
     excluded = []
     unresolved = []
@@ -365,6 +369,11 @@ def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=
                 continue
             slug, cap = by_guid[base]
             checked[slug] = checked.get(slug, 0) + 1
+            coverage = version_coverage.coverage(visual, cap)
+            version_records.append({'visual': slug, 'path': str(path), **coverage})
+            metadata_exact = coverage['status'] == 'matches_saved_marker'
+            if not metadata_exact:
+                emit('warning', path, version_coverage.notice(coverage))
             packages = [p for p in resources if p.get('name') == kind]
             registered = kind == base and base in public
             registered |= any(p.get('type') == ('OrganizationalStoreCustomVisual' if kind.endswith('_OrgStore') else 'CustomVisual') and
@@ -382,9 +391,12 @@ def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=
                 x, y, w, h = values
                 if min(x, y) < 0 or min(w, h) <= 0 or x+w > page.get('width', math.inf)+.01 or y+h > page.get('height', math.inf)+.01:
                     emit('error', path, 'Visual size/position invalid or outside page bounds.')
-            display, counts = check_bindings(visual, cap, emit, path)
-            check_required(slug, display, counts, emit, path, cap)
-            extensions = check_formatting(visual, cap, emit, path, effective_theme, theme_resolutions)
+            display, counts = check_bindings(visual, cap, emit, path, metadata_exact)
+            def required_emit(level, where, message):
+                emit('incomplete' if level == 'error' and not metadata_exact else level, where, message +
+                     ('' if metadata_exact else ' Reference requirement only; confirm matching version metadata.'))
+            check_required(slug, display, counts, required_emit, path, cap)
+            extensions = check_formatting(visual, cap, emit, path, effective_theme, theme_resolutions, metadata_exact)
             schema_extensions.extend({'visual': slug, 'path': str(path), **item} for item in extensions)
             if slug == 'waterfall':
                 check_waterfall_styling(visual, emit, path, preset)
@@ -418,10 +430,11 @@ def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=
         'errors': errors, 'incompleteChecks': gaps, 'warnings': warnings, 'checkedByVisual': checked,
         'excludedInstances': excluded, 'unresolvedInstances': unresolved, 'findings': findings,
         'schemaExtensionsUsed': schema_extensions,
+        'versionCoverage': version_records,
         'themeColorResolutions': theme_resolutions,
         'acceptanceEvidenceChecks': 'requested' if acceptance is not None else 'not requested',
         'separateColorInventoriesChecked': len(matched_inventories),
-        'limitations': 'Static identity, registration, projections, mapping cardinalities, bounds, covered literals and explicit effective-theme RGB resolution only. Theme resolution depends on the supplied effective palette and does not establish host selector/cache behavior. Detailed report acceptance evidence is checked only when supplied. No result establishes rendered design or live behavior. Base PBIR schema, model semantics, host selectors and live drill/filter/navigation checks remain separate.'}
+        'limitations': 'Static identity, registration, projections, mapping cardinalities, bounds, covered literals and explicit effective-theme RGB resolution only. Version coverage compares snapshot metadata with saved markers, not the current runtime binary; familiar reference checks passing do not certify another version. Theme resolution depends on the supplied effective palette and does not establish host selector/cache behavior. Detailed report acceptance evidence is checked only when supplied. No result establishes rendered design or live behavior. Base PBIR schema, model semantics, host selectors and live drill/filter/navigation checks remain separate.'}
 
 
 def main():

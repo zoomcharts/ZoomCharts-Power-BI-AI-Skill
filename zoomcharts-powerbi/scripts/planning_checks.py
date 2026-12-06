@@ -6,6 +6,7 @@ import math
 from design_requirements import plan_requirements
 from design_safeguards import plan_checks as safeguard_checks
 from default_policy import panel_resolution
+from breadcrumb_checks import plan_checks as breadcrumb_plan_checks
 
 
 def text(value):
@@ -29,7 +30,7 @@ def zoomcharts_panel(panel):
 
 def check_plan(plan):
     """Return actionable findings without mutating the plan or resolving choices."""
-    findings = safeguard_checks(plan)
+    findings = safeguard_checks(plan) + breadcrumb_plan_checks(plan)
 
     def emit(code, where, message, level='error'):
         findings.append(dict(level=level, code=code, message=f'{where}: {message}'))

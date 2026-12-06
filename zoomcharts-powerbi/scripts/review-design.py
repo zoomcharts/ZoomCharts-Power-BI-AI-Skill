@@ -10,6 +10,7 @@ from design_requirements import required_outcomes, scoped_exception
 from donut_checks import setting as format_setting
 from presentation_checks import typography_requirement, check_series_treatment
 from design_safeguards import saved_checks
+from breadcrumb_checks import saved_checks as breadcrumb_saved_checks
 
 
 def read(path):
@@ -273,6 +274,7 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
         theme_state = {str(p.relative_to(report)): read(p) for p in theme_paths if p.is_file()}
         page_paths=list((Path(report)/'definition/pages').glob('*/page.json'))
         if not page_paths:raise ValueError('Report needs definition/pages/*/page.json; no review performed')
+        breadcrumb_pages = []
         for page_path in page_paths:
             page=read(page_path);rows=[]
             for path in (page_path.parent/'visuals').glob('*/visual.json'):
@@ -293,6 +295,7 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
                     if not any(scoped_exception(p.get('width_exception')) for p in mapped):
                         emit('error','WIDE_REPORT_BAR',f"{v['name']}: exceeds 30% of {page.get('displayName',page['name'])}; map runtime_visual_ids to an approved scoped width_exception or narrow it.")
                 check_series_treatment(body, v['name'], mapped, emit)
+            breadcrumb_pages.append((page, rows))
             typography_requirement(page, rows, acceptance, delivery, outcomes, emit)
             saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, emit)
             control_clearance(rows, page, page['height'] * .012 if control_gap is None else control_gap, emit)
@@ -325,6 +328,7 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
                     for t in titles:
                         if t['position']['y']+t['position']['height']<=pos['y']:
                             emit('warning','TITLE_ABOVE_NAVIGATION',f"{page.get('displayName',page['name'])}: title/text above horizontal navigation; visually confirm global navigation is topmost.")
+        breadcrumb_saved_checks(breadcrumb_pages, plan, acceptance, delivery, outcomes, emit)
         for choice in (plan or {}).get('selected_configurations',[]):
             checks=choice.get('runtime_checks',[])
             if not checks:emit('warning','RUNTIME_FIDELITY_UNVERIFIED',f"{choice['choice']}: add real visual IDs and supported role/property checks after build.")

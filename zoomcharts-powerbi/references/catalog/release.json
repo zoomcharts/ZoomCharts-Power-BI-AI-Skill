@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "skill": "zoomcharts-powerbi",
+  "version": "3.0.0",
+  "summary": "Retains companion-license terms and breadcrumb review; packages the skill in a dedicated installable folder, separates Graph option examples, reports visual-version coverage without treating newer releases as failures, and requires specific approval for proposed page-size changes.",
+  "notes_url": "https://github.com/unakosite/zoomcharts-powerbi#version-300"
+}

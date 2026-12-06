@@ -21,7 +21,12 @@ def canvas_checks(plan, width, height, where, emit, page=None):
     if valid and kind == 'user_specified_size':
         if (width, height) != (authorization.get('width'), authorization.get('height')):
             emit('error', 'CANVAS_SIZE_MISMATCH', f'{where}: dimensions differ from the recorded user-specified width and height.')
-    elif (width, height) != (1920, 1080) and not (valid and kind == 'user_authorized_adjustment'):
+    elif valid and kind == 'user_authorized_adjustment':
+        if not text(authorization.get('question')):
+            emit('error', 'CANVAS_APPROVAL_QUESTION', f'{where}: record the specific page-size question and explicit user reply before changing dimensions.')
+        if (width, height) != (authorization.get('width'), authorization.get('height')):
+            emit('error', 'CANVAS_SIZE_MISMATCH', f'{where}: dimensions differ from the specifically approved width and height.')
+    elif (width, height) != (1920, 1080):
         emit('error', 'CANVAS_SIZE', f'{where}: use 1920 x 1080 unless the user specifically states another size or explicitly permits adjusting canvas sizes.')
 
 

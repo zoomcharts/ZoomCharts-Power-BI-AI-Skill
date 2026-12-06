@@ -1,0 +1,22 @@
+{
+  "configuration_groups": [
+    {
+      "visual": "graph",
+      "context": {
+        "report_idea": "Explore how sites share subcontractors, where connections concentrate, and which sites are isolated. Select a group or site to inspect its contracts and compare the connected population with the full reference inventory.",
+        "question": "How should groups be identified: colors, shapes or images?",
+        "available_data": [
+          "edges",
+          "entity_id",
+          "actual",
+          "categories"
+        ],
+        "features": [
+          "graph-group-colors",
+          "graph-group-shapes",
+          "graph-group-images"
+        ]
+      }
+    }
+  ]
+}

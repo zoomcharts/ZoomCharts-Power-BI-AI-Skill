@@ -23,6 +23,8 @@ scope without claiming to render a feature or verify its evidence.
 
 ## Review each ZoomCharts visual
 
+Before layout, choose breadcrumbs on for every chart in the report that supports them, or off throughout. Inspect exact-product support and the usable plot space after titles, controls, legends and axes. Prefer off throughout when space is limited; mixed settings need an actual explicit user exception. Record the decision and space assessment using the [breadcrumb policy](breadcrumb-policy.md). A successful settings check does not establish that the visible chart has enough space.
+
 Add a compact `configuration_review` to each proposed ZoomCharts panel. Analytical panels are treated as ZoomCharts unless `product` begins with `Native`; `visual` explicitly identifies a ZoomCharts product when using a supporting sketch such as a table fallback. Keep real selections separate from optional enhancements.
 
 ```json

@@ -1,5 +1,7 @@
 # Licensing advice and activation
 
+This skill is provided as a companion to a ZoomCharts Drill Down Visuals license. Use of the skill together with the visuals is subject to the applicable license terms; possession or sharing of the skill does not grant or transfer a license to the visuals. Noncommercial sharing of complete, unchanged skill copies is permitted with the notices and terms included. Commercial distribution, resale, sublicensing, modification and distribution of modified copies require prior written consent from ZoomCharts. These restrictions apply to the skill itself and do not prohibit commercial use of reports created with it, subject to applicable product licenses. See [Copyright and permitted use](../../SKILL.md#copyright-and-permitted-use) for the full skill terms.
+
 Read for licensing questions, authorized activation/renewal, or an observed enforcement problem. Missing credentials alone are not an authoring prerequisite failure. Preserve legitimate settings; continue supported authoring/testing and identify only operations actually prevented. Do not fabricate credentials, manipulate preview state or imply production distribution is covered by a preview.
 
 ## Explain the appropriate route

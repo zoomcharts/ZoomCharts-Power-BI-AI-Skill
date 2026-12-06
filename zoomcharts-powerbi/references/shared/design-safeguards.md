@@ -7,9 +7,12 @@ rendered evidence in the task workspace, outside the installed skill.
 
 ## Canvas authorization
 
-**Use 1920 × 1080 for report pages.** Depart only when the user specifically
-states another size or specifically gives permission to adjust canvas sizes as
-necessary. Readability, content density, a reference image's proportions, general
+**Use 1920 × 1080 for report pages.** Use another size when the user
+specifically requests it. For an agent-proposed change, explain the benefit,
+propose exact width and height, specifically ask whether changing the page size
+is acceptable, and wait for explicit agreement before changing the proposal or
+report. Reuse the user's already supplied size or approval for those dimensions;
+do not ask again for the same scope. Readability, content density, a reference image's proportions, general
 design delegation and ordinary wireframe approval do not grant that permission.
 Fit the composition to the canvas. Do not silently enlarge it to solve crowding.
 Preserve the same dimensions from proposal through saved PBIR and final review.
@@ -27,8 +30,12 @@ approval. The checker validates the record, not its truth in the conversation:
 }
 ```
 
-Alternatively use `kind: "user_authorized_adjustment"` with the actual explicit
-permission in `instruction`. Explain the chosen size in the proposal. Generic
+Alternatively use `kind: "user_authorized_adjustment"` with the actual question
+in `question`, the explicit reply in `instruction`, and the approved `width` and
+`height`. For example, ask "May I change the page to 1440 × 900 to suit the intended
+viewing window?" and record the actual answer. A different proposed size needs
+its own approval. Generic permission to make design decisions is insufficient.
+Explain the approved size in the proposal. Generic
 exception/delegation fields cannot waive this rule. The wireframe uses one common
 root `width` and `height`; split differently sized proposals rather than using
 ignored page overrides. This helper supports a common report-wide authorization;

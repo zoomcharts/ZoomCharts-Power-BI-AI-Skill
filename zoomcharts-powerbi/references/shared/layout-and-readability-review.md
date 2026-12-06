@@ -60,6 +60,8 @@ Keep navigation location, destination order, labels and active-page treatment co
 
 Apply the [parameter-control default](preferred-defaults.md#repetition-and-parameter-switching): short option sets use small buttons with a clear selected state. Check readable labels, compact spacing and proximity to the controlled analysis in the saved render; a dropdown needs a larger option set or demonstrated space constraint.
 
+Review breadcrumbs across the complete report, not only the chart being edited: all supporting charts on, or all off, except an explicitly requested user exception. Apply the [breadcrumb policy and shipped check](breadcrumb-policy.md). At normal page size, inspect actual plot space and category/value label visibility after breadcrumb reservation, in the opening view and representative drill depths. If breadcrumbs crowd marks, clip labels or hide otherwise readable categories, remove them throughout and retain usable native drill cues. Check the corrected charts and whole pages again. Record untested drill states as unverified; matching settings or a declared space budget cannot establish a rendered pass.
+
 ## Report-level Reset all filters
 
 The baseline includes intended formatting, sorting, structural filters, selections, drill/time/zoom, parameters and page behavior, within the host's supported bookmark scope. Check the saved bookmark and its button binding separately, then test settled results. Restored totals with changed sorting or label treatment do not pass. Record unsupported or untested state restoration explicitly.
