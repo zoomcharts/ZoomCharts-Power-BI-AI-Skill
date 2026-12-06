@@ -245,6 +245,7 @@ def render(plan, stage='wireframe'):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage', choices=['options', 'wireframe'], default='wireframe')
+    parser.add_argument('--standalone', action='store_true', help='Wrap HTML with UTF-8 and viewport metadata for a browser preview')
     parser.add_argument('--plan', type=Path, required=True)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--check', action='store_true', help='Validate decisions and sketch compatibility without writing a preview')
@@ -260,6 +261,8 @@ def main():
         if args.output is None:
             raise ValueError('Provide --output to render, or --check for preflight only')
         result = render(plan, args.stage)
+        if args.standalone:
+            result = cards.standalone(result)
         if args.output.exists():
             raise ValueError('Output exists; use a fresh task-owned path')
         args.output.parent.mkdir(parents=True, exist_ok=True)

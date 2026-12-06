@@ -246,6 +246,14 @@ def render(visual, context=None, mode='planning', limit=None):
     return template.replace('__FEATURE_CARD_DATA__', payload).replace('__FEATURE_CARD_SKETCHES__', sketches).replace('__ROUND_FEATURE_SKETCHES__', round_sketches).replace('__PIE_FEATURE_SKETCHES__', pie_sketches).replace('__COMBO_FEATURE_SKETCHES__', combo_sketches).replace('__POINT_FEATURE_SKETCHES__', point_sketches).replace('__GRAPH_FEATURE_SKETCHES__', graph_sketches).replace('__MAP_FEATURE_SKETCHES__', map_sketches).replace('__WATERFALL_FEATURE_SKETCHES__', waterfall_sketches).replace('__TIMELINE_FEATURE_SKETCHES__', timeline_sketches).replace('__NETWORK_FEATURE_SKETCHES__', network_sketches).replace('__ADDITIONAL_FEATURE_SKETCHES__', additional_sketches).replace('__FEATURE_CARD_STYLE__', style)
 
 
+def standalone(content):
+    """Wrap a preview for direct browser use; keep embedded output unchanged by default."""
+    return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<title>ZoomCharts report planning</title></head><body>\n'
+            + content + '\n</body></html>\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--visual', required=True)
@@ -254,6 +262,7 @@ def main():
     parser.add_argument('--limit', type=int)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--list', action='store_true')
+    parser.add_argument('--standalone', action='store_true', help='Wrap HTML with UTF-8 and viewport metadata for a browser preview')
     args = parser.parse_args()
     try:
         context = json.loads(args.context.read_text(encoding='utf-8-sig')) if args.context else {}
@@ -263,6 +272,8 @@ def main():
         if not args.output:
             parser.error('--output is required unless --list is used')
         content = render(args.visual, context, args.mode, args.limit)
+        if args.standalone:
+            content = standalone(content)
         if args.output.exists():
             raise ValueError('Output already exists; choose a new task-owned path to preserve prior previews')
         args.output.parent.mkdir(parents=True, exist_ok=True)

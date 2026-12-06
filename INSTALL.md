@@ -61,6 +61,23 @@ Write-Output "Installed skill files to $skillTarget"
 
 For project scope, copy those same five items to the project destination instead. Keep user guides, `.git`, caches and generated outputs out of the installed skill directory. Use a reviewed download with generated caches excluded from the skill directories.
 
+## Claude Code desktop
+
+Claude Code supports the same `SKILL.md` and supporting resources; no conversion of chart guidance is required. Copy only `SKILL.md`, `agents/`, `assets/`, `references/` and `scripts/` into one scope:
+
+| Scope | Destination |
+| --- | --- |
+| Personal | `~/.claude/skills/zoomcharts-powerbi/` (Windows: `%USERPROFILE%\.claude\skills\zoomcharts-powerbi\`) |
+| Project | `<project>/.claude/skills/zoomcharts-powerbi/` |
+
+Use a reviewed source and preserve any existing destination changes before updating. Keep repository documentation, Git metadata, development records and generated outputs outside the installed skill. `agents/openai.yaml` is Codex presentation metadata; Claude's entry point is `SKILL.md` and requires no duplicate metadata file. Installing for Claude does not require moving or replacing an existing Codex installation.
+
+In Claude Code desktop, invoke `/zoomcharts-powerbi`, or ask it to use the skill by name. Verify with: `Use zoomcharts-powerbi. Check prerequisites for local PBIP authoring and HTML card previews. Report missing capabilities; do not install dependencies, edit reports or publish.` Follow [Microsoft's official setup](https://github.com/microsoft/skills-for-fabric) for Claude Code's separate Power BI plugin, CLI and model tools. Do not reuse Codex-specific tool names or assume its connections carry over.
+
+For card choices, open the generated HTML link in the built-in Browser pane, click **Copy selection**, then paste and send the message in chat. If clipboard access fails, manually copy the visible selection text. Independent galleries use **Copy interest** and do not authorize report changes. Wireframes open in the same pane in their own planning step. See [host presentation and outcome checks](references/shared/host-presentation.md); ordinary HTML preview support is distinct from verified report authoring and interactions.
+
+See [Claude Code's official skills documentation](https://code.claude.com/docs/en/skills) for discovery and [desktop preview documentation](https://code.claude.com/docs/en/desktop#preview-your-app) for the Browser pane.
+
 ## Verify the installation
 
 1. Confirm the destination contains `SKILL.md` directly, rather than another nested repository folder.

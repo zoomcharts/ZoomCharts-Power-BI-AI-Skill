@@ -36,6 +36,12 @@ Run installation commands only when setting up those dependencies. This ZoomChar
 
 The ZoomCharts Python lookup and planning helpers use Python's standard library and local sibling modules; those paths do not require a separate pip installation. Other tasks, such as reading Excel files, can require additional host-provided tools or libraries. The Node PBIR validator also uses the installed Microsoft CLI package and its validation dependencies; Node alone is insufficient.
 
+## Claude Code desktop
+
+Install the complete skill at `~/.claude/skills/zoomcharts-powerbi/` or `<project>/.claude/skills/zoomcharts-powerbi/`; see [installation](INSTALL.md#claude-code-desktop). Use the built-in HTML Browser preview for illustrated cards and wireframes. Cards offer copy-selection when direct messaging is unavailable; clipboard denial leaves selectable text for manual copy. The user must paste and send the choice in chat. See the distributed [host presentation guidance](references/shared/host-presentation.md) for verification and supported fallbacks.
+
+Configure Microsoft's separate `powerbi-authoring` plugin and semantic-model MCP tools in Claude Code using its current official host-specific setup. An existing Codex installation or authenticated connection does not configure Claude. Check the actual CLI, file/model access and preview capabilities; keep Microsoft plugin files unmodified. Windows remains necessary for local Power BI Desktop work. This preview support is not end-to-end certification of Claude Desktop authoring.
+
 ## Platforms and other AI applications
 
 Windows is needed for the Power BI Desktop portions of this workflow. On macOS/Linux, compatible skill hosts can read guidance and run applicable portable helpers, but cannot provide the local Windows Desktop workflow simply by installing this folder.

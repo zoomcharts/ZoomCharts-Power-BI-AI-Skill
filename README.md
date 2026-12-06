@@ -9,7 +9,7 @@ Report pages use **1920 × 1080** unless you specifically request another size o
 ## Get started
 
 1. Check [prerequisites](PREREQUISITES.md). The Microsoft Power BI authoring skills and their tools are installed separately.
-2. Follow [installation instructions](INSTALL.md) for Codex.
+2. Follow [installation instructions](INSTALL.md) for Codex or Claude Code desktop.
 3. Ask the assistant to use `zoomcharts-powerbi` for your report task.
 
 Example prompt:
@@ -32,7 +32,7 @@ need a working Power BI host.
 
 ## Compatibility and scope
 
-The current workflow was developed in a Windows Codex environment with Microsoft's Power BI authoring tooling. A clean-machine installation and other AI hosts have not yet been certified by this project.
+The report workflow was developed in a Windows Codex environment with Microsoft's Power BI authoring tooling. Claude Code desktop has an HTML Browser-preview route with copy-selection fallback; users paste and send their choice in chat. Codex retains its existing in-conversation route. See [host presentation](references/shared/host-presentation.md) for behavior and outcome checks. End-to-end Claude desktop operation and clean-machine installations have not been certified by this project.
 
 The files use an agent-skill structure: `SKILL.md` plus supporting resources. Another AI host may be able to read that structure, but needs equivalent filesystem, execution, model and preview capabilities to complete the workflow. Copying instructions into a chat does not provide those tools. See [platform requirements](PREREQUISITES.md#platforms-and-other-ai-applications).
 
