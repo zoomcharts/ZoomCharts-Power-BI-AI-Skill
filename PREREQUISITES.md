@@ -7,6 +7,7 @@ Requirements depend on the work. Planning can begin with fewer capabilities than
 | Task | Required capabilities |
 | --- | --- |
 | Read guidance or discuss chart choices | An AI host able to read the complete skill and relevant references |
+| Check for skill update notifications | Python 3.10+ and permitted HTTPS access to the public GitHub release manifest; optional user-cache writes. If unavailable, guidance remains usable without a freshness check |
 | Inspect local data and generate planning illustrations | Local file access; Python 3.10+ for bundled Python helpers; a way to view the generated HTML/images; a suitable reader for the chosen data format |
 | Author or validate local PBIR/PBIP | Microsoft's report-authoring skill; Node.js 20+ and npm; the Microsoft report-authoring CLI; access to the project and supported schema sources |
 | Query or edit a semantic model / DAX | Microsoft's semantic-model-authoring skill and its configured model tools, connected to the exact Desktop, local-file or Fabric model |

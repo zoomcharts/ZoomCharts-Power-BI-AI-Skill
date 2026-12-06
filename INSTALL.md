@@ -111,7 +111,11 @@ For authoring, also check `node --version` and `powerbi-report-author --version`
 
 ## Updating or removing a local installation
 
-There is no updater bundled with this skill. For a future update, record the installed version/ref, preserve local changes and replace only reviewed skill content after comparison. The installer may refuse an existing destination; do not delete it blindly to bypass that check.
+The standalone skill includes a **notification-only update check** for Codex and Claude Code. When the assistant first uses it in a task, it runs the shared Python checker; successful checks are cached for 24 hours outside the skill directory. It reports newer published versions and continues with the installed version. It never downloads or installs updates. Python 3.10+ and permitted HTTPS access to the public GitHub manifest are needed to check; missing execution/network access does not block report work. This is an assistant-followed instruction, not a guaranteed host hook.
+
+See the distributed [update-check guide](references/shared/updates.md) for statuses, cache locations, privacy, disable/force options and verification. Set `ZOOMCHARTS_UPDATE_CHECK=off` in the host's environment, or ask the assistant to skip checking, to disable it. Existing installations need one manual update to acquire the checker. Until the initial manifest is published to the public stable channel, a network check can report `unavailable`.
+
+To update, record the installed version/ref, preserve local changes and replace only reviewed skill content after comparison. The installer may refuse an existing destination; do not delete it blindly to bypass that check. Finish active report work before replacement and use a fresh chat for work that needs the new guidance.
 
 To remove it, use the host's supported disable/remove mechanism, or remove only the confirmed `zoomcharts-powerbi` skill directory after preserving any edits. This does not uninstall Power BI or the Microsoft tools.
 

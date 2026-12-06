@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "skill": "zoomcharts-powerbi",
+  "version": "1.0.0",
+  "summary": "Adds notification-only update checks for standalone Codex and Claude Code installations.",
+  "notes_url": "https://github.com/unakosite/zoomcharts-powerbi#updates"
+}

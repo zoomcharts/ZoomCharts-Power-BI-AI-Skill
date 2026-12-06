@@ -30,6 +30,10 @@ changes before editing, and distinguish checks you ran from checks that
 need a working Power BI host.
 ```
 
+## Updates
+
+Version **1.0.0** introduces notification-only update checks for standalone Codex and Claude Code installations. On first use in a task, the assistant checks published version metadata; successful checks are cached for 24 hours. It continues using the installed skill and never installs updates automatically. This depends on the assistant following the startup instruction. See [update-check behavior and controls](references/shared/updates.md) and [manual updates](INSTALL.md#updating-or-removing-a-local-installation).
+
 ## Compatibility and scope
 
 The report workflow was developed in a Windows Codex environment with Microsoft's Power BI authoring tooling. Claude Code desktop has an HTML Browser-preview route with copy-selection fallback; users paste and send their choice in chat. Codex retains its existing in-conversation route. See [host presentation](references/shared/host-presentation.md) for behavior and outcome checks. End-to-end Claude desktop operation and clean-machine installations have not been certified by this project.
