@@ -266,9 +266,10 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
                 if missing:emit('error','SELECTION_NOT_IN_WIREFRAME',f"{choice['choice']}: missing {sorted(missing)}")
     visuals={}
     if report:
-        # Include saved theme sources in evidence freshness without private tooling.
+        # Include reset/bookmark formatting as well as themes in evidence freshness.
         theme_paths = [Path(report)/'definition/report.json']
         theme_paths += list((Path(report)/'StaticResources').rglob('*.json'))
+        theme_paths += list((Path(report)/'definition/bookmarks').glob('*.bookmark.json'))
         theme_state = {str(p.relative_to(report)): read(p) for p in theme_paths if p.is_file()}
         page_paths=list((Path(report)/'definition/pages').glob('*/page.json'))
         if not page_paths:raise ValueError('Report needs definition/pages/*/page.json; no review performed')

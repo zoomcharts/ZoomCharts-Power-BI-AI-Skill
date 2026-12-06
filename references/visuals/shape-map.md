@@ -22,6 +22,8 @@ Use the verified coordinate/node contract below; do not fabricate a native regio
 
 The standard preset provides geographic controls, ordinary-node outlines and outside numerical placement. Image nodes require product-supported no-fill/no-outline overrides; preserve numerical information and deliberate missing-image fallback. Never copy Map or Donut dark-mode/toolbar keys without checking this product's schema.
 
+Apply the shared [icon-surface and gradient guidance](../shared/preferred-defaults.md) and Map's [reach visibility review](map.md#reach-framing-and-provider-readiness) when this product's geographic reach is used. Resolve required versus optional overlapping labels as described in the Map guide, through Shape Map's own supported controls. Review opening density, usable identity detail, smallest/largest factual radii, marker occlusion and local-scale visibility; do not copy product-specific properties or inflate distances. Record the separate [saved surface outcomes](../shared/design-safeguards.md#icon-gradient-and-map-surface-outcomes).
+
 ## Package-verified binding contract
 
 The supplied `image` role specifically describes **Base64** image content. Map's corresponding role describes URL images; do not copy that source format into Shape Map.

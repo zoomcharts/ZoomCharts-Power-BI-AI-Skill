@@ -4,6 +4,7 @@ import hashlib
 import json
 from label_control_checks import label_requirements, slicer_requirements
 from layout_content_checks import plot_requirements, annotation_evidence
+from mark_surface_checks import surface_requirements, surface_evidence
 
 
 def text(value):
@@ -72,12 +73,14 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
     name = page.get('displayName', page['name'])
     canvas_checks(plan, page['width'], page['height'], name, emit)
     digest = fingerprint(page, rows, {'saved': theme_state, 'reference_style': (plan or {}).get('reference_style'),
-                                      'button_compositions': (plan or {}).get('button_compositions', [])})
+                                      'button_compositions': (plan or {}).get('button_compositions', []),
+                                      'icon_surfaces': (plan or {}).get('icon_surfaces', [])})
     requirements = []
     # These outcomes apply to agent-authored choices even without a reference.
     requirements.extend(label_requirements(name, rows, emit))
     requirements.extend(slicer_requirements(name, rows, emit))
     requirements.extend(plot_requirements(name, rows))
+    requirements.extend(surface_requirements(name, rows, plan, emit))
     requirements.append((f'{name}/annotation-placement',
                          ['text_inventory', 'purpose', 'placement', 'redundancy', 'accessibility'],
                          'Inspect every extra explanation and native textbox in the saved whole page. '
@@ -133,6 +136,7 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
         if not check:
             emit('error', 'MISSING_DESIGN_REVIEW', f'{outcome_id}: record a separate saved-render outcome.'); continue
         if check.get('status') == 'passed':
+            surface_evidence(check, outcome_id, rows, emit)
             if not text(check.get('viewport')) or not set(aspects).issubset(check.get('aspects_reviewed', [])) or not text(check.get('evidence')):
                 emit('error', 'INCOMPLETE_DESIGN_REVIEW', f'{outcome_id}: supply viewport, concrete rendered evidence and all aspects_reviewed.')
             if outcome_id.endswith('/reference-fidelity'):

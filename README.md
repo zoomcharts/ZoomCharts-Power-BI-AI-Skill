@@ -32,6 +32,14 @@ need a working Power BI host.
 
 ## Updates
 
+### Version 1.2.0
+
+Adds portable saved-report review gates for icon backgrounds, supported derived-gradient fills, map-label density and geographic reach visibility. A supplied palette sets the base colors without disabling gradient defaults; explicit user/reference alternatives remain supported. Symbolic icons use transparent or deliberate rounded backgrounds consistent with the design. Optional overlapping map labels can be hidden at the opening view with usable identity detail; required labels remain protected. Coverage review checks actual distances, marker occlusion and overview/detail scale without prescribing fixed ring styling or enlarging reach.
+
+Palette, category-highlight, semantic and conditional-formatting colors are base colors; the supported gradient remains a separate effect on each resolved color. Review checks require observations for ordinary, highlighted and conditionally colored marks when present, reasons for absent cases and the scope of inspected dynamic states. Unsupported color/gradient combinations must be evidenced and resolved explicitly.
+
+The distributed [surface guidance and checker](references/shared/design-safeguards.md#icon-gradient-and-map-surface-outcomes) require separate observations and current saved-state fingerprints. Automatic discovery uses bundled product capabilities, with a manual icon inventory for other surfaces. These checks validate record completeness and configuration candidates; they do not inspect pixels, grant interaction permissions or guarantee visual judgment.
+
 Version **1.1.1** keeps Cartesian axis height at the **20 px skill default**. Wrapped labels and speculative spacing no longer justify a larger axis band. Additional height is allowed only when necessary legend items demonstrably cannot fit on one readable line, using the minimum space required. Independent legend-height controls are preferred where available; axis width is kept separate. The distributed [axis-height rule](references/shared/preferred-defaults.md#axis-height-and-legend-overflow), Combo-family recipe and saved-render review carry the guidance and acceptance checks.
 
 Version **1.1.0** makes Map and Shape Map category-icon previews self-contained: map symbols and matching legend symbols use embedded SVG geometry without an external icon library. Preview checks now require the defining symbols to be visible, rather than accepting a populated map container alone.

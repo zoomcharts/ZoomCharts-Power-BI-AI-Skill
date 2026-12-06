@@ -1,5 +1,7 @@
 # Layout and readability review
 
+Include the independent [icon, gradient and map surface outcomes](design-safeguards.md#icon-gradient-and-map-surface-outcomes): inspect artwork/container backgrounds, palette-derived mark fills, required versus optional overlapping map labels, and factual coverage visibility around markers. Use intended whole-page scale and relevant detail views; technical settings alone do not close these outcomes.
+
 Apply the [enforced planning, composition and delivery contract](enforced-design-contract.md). Generic delegation means applying the skill fully; it does not waive configuration choices or checks. Start analytical pages with five complementary charts, default horizontal bars to at most 30% of page width, and carry applicable outcomes into saved-report review.
 
 Use during broad planning and saved-report review. Product guides own settings; these checks judge outcomes. Apply the [requirements/outcomes/defaults hierarchy](preferred-defaults.md#requirements-outcomes-and-defaults): adaptable layout choices do not fail merely for differing from a default. Explicit user requirements and actual correctness/usability defects remain binding. Review at intended whole-page size; enlarged crops diagnose but do not prove readability.

@@ -185,6 +185,65 @@ For example, a fictional inventory entry for an existing footer textbox could be
 
 The associated rendered observation must describe its actual consistent footer location and accessibility. Do not copy fictional observations as evidence. Automatic discovery is limited to known visual identities/native textboxes; add other applicable Cartesian plots, custom buttons and embedded notes manually using the same outcome IDs and evidence fields. The helper checks required records, inventory coverage and freshness; it cannot measure empty bands or glyph positions, infer semantic intent, judge screenshot pixels or establish the truth of a pass. No fixed pixel spacing or report-specific layout is prescribed.
 
+## Icon, gradient and map surface outcomes
+
+Run `review-design.py` against the saved report as above. Its distributed
+`mark_surface_checks.py` uses skill-relative capability metadata and standard
+library Python; it does not depend on a particular report, external test suite
+or local account. It adds these independent outcomes:
+
+| Outcome suffix | Automatic discovery | Additional passed-record fields |
+|---|---|---|
+| `/gradient-treatment` | Exact shipped Filter products declaring `fillSettings.gradient` with `derived` | `gradient_observation`: compare visible gradient/direction, palette bases, semantic highlights, effective overrides, contrast and reset formatting. `color_effect_observations` must map `ordinary`, `highlighted` and `conditional` to concrete observations or reasons each case is absent. `color_effect_state_scope` distinguishes relevant inspected data/filter states from authorized but untested or unavailable states. Explicit non-derived modes also require `gradient_exception` with `basis` (`user_instruction` or `design_reference`), the actual fill `instruction` and affected `scope`. Palette, highlight or conditional color assignments alone are insufficient. |
+| `/icon-surface` | Bound image roles in shipped Filter products, native image visuals, and declared `icon_surfaces` | `icon_surface_observation`: describe source-artwork and container backgrounds, transparency or deliberate rounded treatment, clipping/contrast, and matching legend symbols. For photographs or meaningful supplied artwork explain the applicable surface treatment rather than forcing icon styling. |
+| `/map-label-density` | Shipped Map and Shape Map identities | `label_density_observation`: describe the densest opening region, required/optional labels, deliberate visibility policy and usable identity/value detail. Include `state_scope` distinguishing inspected opening/detail and authorized interactions from untested states. |
+| `/reach-visibility` | Those maps with a bound `nodeReachRadius` or configured nodeReach layer, including disabled layers needing review | `reach_observation`: describe smallest/largest factual radii, units, overview/detail visibility, icon occlusion, outline/fill/layering and extent framing; disclose scale limits. Include `state_scope`. |
+
+Each uses the common `evidence`, intended `viewport`, full `aspects_reviewed` and
+current `reviewed_fingerprint` fields. Missing observations or stale saved-state
+fingerprints block a passed delivery record. Existing failed/unverified rules
+still apply; an enabled layer, transparent asset, gradient setting or populated
+screenshot alone does not establish a rendered pass. Recheck the relevant outcome
+after a palette, icon, node-size, label, framing or reset-format change. Changes
+to externally hosted or model-embedded image bytes may not affect the PBIR
+fingerprint: inspect again when those assets change too.
+
+Treat resolved color and fill effect independently during this review. A category
+highlight or conditional rule changes the base color without automatically
+disabling the gradient. Verify both the color rule and the visible effect on
+representative marks for every applicable color source, including relevant
+authorized dynamic states. Do not mark an affected dynamic outcome passed from
+a static example alone; keep unavailable or untested behavior scoped as
+unverified. If a runtime cannot combine the chosen color mechanism and gradient,
+record the exact supported route attempted and the evidenced capability limit,
+then resolve the treatment explicitly. Do not disable the color rule, invent a
+property or silently use solid fills. The helper requires separate observations
+and scope; it cannot infer semantic highlights, prove all color rules were
+inventoried or establish the truth of an absence claim from PBIR alone.
+
+Discovery is conservative. Add a plan declaration for icon-bearing surfaces the
+helper cannot infer, such as configured Graph images, control glyphs or separately
+drawn legend symbols, using existing visual IDs:
+
+```json
+"icon_surfaces": [
+  {"page": "Overview", "visual_ids": ["locations", "locationLegend"]}
+]
+```
+
+Keep the inventory complete through manual review. Native photographs are
+discovered as candidates, not classified as icons. Product identities do not
+prove a property is active in every state. Map/Shape Map pie-node gradients use
+their own supported controls and need manual review; ordinary image nodes have
+no inferred gradient. Pins, other products and externally changed runtimes
+require exact capability inspection rather than copied properties. The helper
+checks records, declarations and explicit non-derived candidates; it cannot see
+overlap, measure opacity/contrast, verify identity access or prove evidence true.
+Inspect saved renders at the intended page size and detail scale when necessary.
+Exercise hover, zoom, reset and selection only within current authorization;
+record untested interaction scope instead of fabricating a pass. These checks
+improve consistency without guaranteeing agent judgment.
+
 ## Failure classification and completion
 
 Carry known failures forward in task-owned acceptance records using `previous_status: "failed"` or `observed_failure: true`; do not erase them when a correction attempt fails. An observation that a required treatment is wrong is `failed`, not `unverified`, even if the remaining diagnosis is uncertain. `unverified` is for an untested state or unavailable inspection, with `unverified_reason` set to `not_tested`, `inspection_unavailable` or `capability_blocker`, plus a scoped `note`. A capability blocker also needs `blocker_evidence` naming the exact product/version or unavailable capability and the supported route that could not complete it. A blocker discovered after an observed failure does not downgrade that failure.

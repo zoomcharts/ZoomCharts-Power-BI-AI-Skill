@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "skill": "zoomcharts-powerbi",
-  "version": "1.1.1",
-  "summary": "Keeps Cartesian axis height at the 20 px skill default; allows minimal extra height only for demonstrated multi-row legend overflow, with orientation-aware controls and saved-render checks.",
-  "notes_url": "https://github.com/unakosite/zoomcharts-powerbi#updates"
+  "version": "1.2.0",
+  "summary": "Adds saved-render review gates for icons, map labels and factual reach; treats palette, highlight and conditional colors as bases for supported gradient effects, with separate color-source observations and scoped runtime limitations.",
+  "notes_url": "https://github.com/unakosite/zoomcharts-powerbi#version-120"
 }
