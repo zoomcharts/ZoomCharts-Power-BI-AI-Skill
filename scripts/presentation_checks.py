@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 from preset_styling import setting
+from default_policy import facts as default_facts, eligible, resolve as resolve_default, validate_exception
 
 ROLES = ('titles', 'categories', 'axes', 'values', 'legends', 'toolbar')
 
@@ -57,7 +58,15 @@ def check_series_treatment(body, visual_id, mapped, emit):
     state = body.get('query', {}).get('queryState', {})
     policy = preset['legendPolicy']
     series = [r for r in policy['comparableSeriesRoles'] if state.get(r, {}).get('projections')]
-    if len(series) != 1 or any(state.get(r, {}).get('projections') for r in policy['autoShowRoles']):
+    categorical = any(state.get(r, {}).get('projections') for r in policy['autoShowRoles'])
+    comparison = bool(state.get('referenceValue', {}).get('projections'))
+    stacked = any(setting(body.get('objects', {}), 'seriesDefault', f'stack{r.removeprefix("Values")}') for r in series)
+    context = default_facts(preset['name'].removesuffix('-standard'), len(series), categorical, comparison, bool(stacked))
+    for panel in mapped:
+        record = (panel.get('configuration_review') or {}).get('default_resolution')
+        if record is not None and (not isinstance(record, dict) or record.get('facts') != context):
+            emit('error', 'SERIES_DEFAULT_CONTEXT_MISMATCH', f'{visual_id}: saved product/series/split/comparison/stack context differs from the planning default resolution; reassess and redraw when material.')
+    if not eligible(context):
         return  # Multiple measures or category splits need their chosen semantics.
     slot = series[0].removeprefix('Values')
     objects = body.get('objects', {})
@@ -70,13 +79,23 @@ def check_series_treatment(body, visual_id, mapped, emit):
         emit('error', 'SERIES_TYPE_CONFLICT', f'{visual_id}: direct and active normalized series types disagree; reconcile inheritance and inspect save/reopen rendering.')
     effective = active_slot or direct or setting(objects, 'seriesDefault', 'type')
     exceptions = [(p.get('configuration_review') or {}).get('series_treatment_decision') for p in mapped]
-    decision = next((d for d in exceptions if isinstance(d, dict) and
-                     d.get('basis') in ('user_selected', 'analytical', 'preserve_existing') and
-                     d.get('treatment') == effective and all(isinstance(d.get(k), str) and d[k].strip() for k in ('scope', 'evidence'))), None)
-    if effective == 'line' and decision is None:
-        emit('error', 'SINGLE_SERIES_AREA_DEFAULT', f'{visual_id}: single unsplit series is a line without a scoped decision; resolve the area default or document the actual user/analytical/preservation exception.')
+    decision = None
+    for candidate in exceptions:
+        if candidate is None:continue
+        try:
+            validate_exception(candidate, effective)
+            decision = candidate
+        except ValueError as exc:
+            emit('error', 'INVALID_SERIES_EXCEPTION', f'{visual_id}: {exc}')
+    if effective not in ('area', None) and decision is None:
+        emit('error', 'SINGLE_SERIES_AREA_DEFAULT', f'{visual_id}: single unsplit series uses {effective} without independent exception provenance; an authored setting/plan or ordinary approval cannot override the area default.')
     elif effective is None:
         emit('warning', 'SERIES_TYPE_UNRESOLVED', f'{visual_id}: inherited type cannot establish the single-series treatment; resolve the matching preset and inspect saved shading.')
+    for panel in mapped:
+        review = panel.get('configuration_review') or {}
+        expected = resolve_default(context, decision)
+        if review.get('default_resolution') != expected or effective != expected['resolved_treatment']:
+            emit('error', 'SAVED_DEFAULT_RESOLUTION_MISMATCH', f'{visual_id}: saved effective treatment or planning default record differs from the shared default/exception result; reconcile settings and re-review the render.')
     if effective == 'area':
         opacity = setting(objects, f'series{slot}', 'fillColorOpacity')
         if opacity is None:

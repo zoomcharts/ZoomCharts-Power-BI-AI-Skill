@@ -29,6 +29,19 @@
             "hierarchy_review": {
               "status": "single_level",
               "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            },
+            "default_resolution": {
+              "rule_id": "single-unsplit-series-area-v1",
+              "facts": {
+                "product": "timeline",
+                "series_count": 1,
+                "category_split": false,
+                "comparison": false,
+                "stacked": false
+              },
+              "default_treatment": "area",
+              "resolved_treatment": "area",
+              "exception": null
             }
           },
           "product": "Timeline Filter",
@@ -58,7 +71,8 @@
               "label": "Jun",
               "value": 160
             }
-          ]
+          ],
+          "treatment": "area"
         },
         {
           "x": 1184,

@@ -5,11 +5,14 @@ Apply the [enforced planning, composition and delivery contract](enforced-design
 Use the existing task-owned plan, not a second user questionnaire. Before generating a wireframe, run:
 
 ```text
-python -B <skill>/scripts/render-report-plan.py --plan <task-owned>/plan.json --check
-python -B <skill>/scripts/review-design.py --plan <task-owned>/plan.json
+python -B <skill>/scripts/resolve-defaults.py --plan <task-owned>/plan.json --output <task-owned>/resolved-plan.json
+python -B <skill>/scripts/render-report-plan.py --plan <task-owned>/resolved-plan.json --check
+python -B <skill>/scripts/review-design.py --plan <task-owned>/resolved-plan.json
 ```
 
 Both helpers check the declared decision reviews and sketch requirements. The renderer also validates data and geometry. Errors block generation; fallback warnings name exactly what the preview cannot show. These checks do not prove thoughtful consideration, actual conversation evidence, rendered readability or successful presentation. Continue the existing visual inspection and delivery workflow.
+
+Apply the [shared default policy](default-policy.md) before choosing the sketch. Use the resolved plan for generation and authoring. Temporal treatment checks reject unsupported non-default choices and missing/stale resolution records even when configuration options were explicitly skipped. Agent planning choices and generic approval cannot become preservation/user evidence. Inspect any quoted instruction or independent source; the checker validates provenance shape and consistency, not truth.
 
 Also apply [design decisions and outcome review](design-decisions.md). The design
 helper flags candidate comparisons, sparse analytical pages across labels, and

@@ -1,6 +1,6 @@
 # Timeline — Filter
 
-Read [shared authoring](../shared/authoring.md) and [current defaults](../shared/preferred-defaults.md). Use this product's [standard preset](../../assets/presets/timeline-standard.json) through the [preset application rules](../shared/presets.md).
+Read [shared authoring](../shared/authoring.md) and [current defaults](../shared/preferred-defaults.md). Apply the [default policy](../shared/default-policy.md) before the first wireframe: eligible single unsplit series use area unless an independently evidenced scoped exception applies. Use this product's [standard preset](../../assets/presets/timeline-standard.json) through the [preset application rules](../shared/presets.md); its raw column template is not the conditional default.
 
 Apply [shared feature checks](../shared/feature-review.md) to supported optional features, using this product's own roles and controls.
 

@@ -71,8 +71,22 @@
             "hierarchy_review": {
               "status": "single_level",
               "evidence": "Only this grouping is supplied in the self-contained fictional example."
+            },
+            "default_resolution": {
+              "rule_id": "single-unsplit-series-area-v1",
+              "facts": {
+                "product": "timeline",
+                "series_count": 1,
+                "category_split": false,
+                "comparison": false,
+                "stacked": false
+              },
+              "default_treatment": "area",
+              "resolved_treatment": "area",
+              "exception": null
             }
-          }
+          },
+          "treatment": "area"
         },
         {
           "id": "mix",
@@ -236,8 +250,22 @@
             "hierarchy_review": {
               "status": "single_level",
               "evidence": "Only this grouping is supplied in the self-contained fictional example."
+            },
+            "default_resolution": {
+              "rule_id": "single-unsplit-series-area-v1",
+              "facts": {
+                "product": "timeline",
+                "series_count": 1,
+                "category_split": false,
+                "comparison": false,
+                "stacked": false
+              },
+              "default_treatment": "area",
+              "resolved_treatment": "area",
+              "exception": null
             }
-          }
+          },
+          "treatment": "area"
         }
       ]
     }

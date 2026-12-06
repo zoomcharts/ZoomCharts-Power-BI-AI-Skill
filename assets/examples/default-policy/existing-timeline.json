@@ -1,0 +1,123 @@
+{
+  "visualType": "ZoomChartsDrillDownTimelinePro7F6C01BA1C534E9AB4A6BCCB44F591D6",
+  "query": {
+    "queryState": {
+      "Category": {
+        "projections": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleCalendar"
+                  }
+                },
+                "Property": "Year"
+              }
+            },
+            "queryRef": "ExampleCalendar.Year",
+            "nativeQueryRef": "Year"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleCalendar"
+                  }
+                },
+                "Property": "Quarter"
+              }
+            },
+            "queryRef": "ExampleCalendar.Quarter",
+            "nativeQueryRef": "Quarter"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleCalendar"
+                  }
+                },
+                "Property": "Month"
+              }
+            },
+            "queryRef": "ExampleCalendar.Month",
+            "nativeQueryRef": "Month"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleCalendar"
+                  }
+                },
+                "Property": "Day"
+              }
+            },
+            "queryRef": "ExampleCalendar.Day",
+            "nativeQueryRef": "Day"
+          }
+        ]
+      },
+      "DateValue": {
+        "projections": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "ExampleCalendar"
+                      }
+                    },
+                    "Property": "Date"
+                  }
+                },
+                "Function": 3
+              }
+            },
+            "queryRef": "Min(ExampleCalendar.Date)",
+            "nativeQueryRef": "Earliest Date",
+            "displayName": "Earliest Date"
+          }
+        ]
+      },
+      "Values1": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Values1"
+              }
+            },
+            "queryRef": "ExampleModel.Values1"
+          }
+        ]
+      }
+    }
+  },
+  "objects": {
+    "series1": [
+      {
+        "properties": {
+          "type": {
+            "expr": {
+              "Literal": {
+                "Value": "'columns'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

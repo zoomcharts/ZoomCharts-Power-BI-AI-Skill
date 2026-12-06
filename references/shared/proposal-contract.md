@@ -1,5 +1,7 @@
 # Proposal inputs and selected-feature fidelity
 
+Resolve applicable defaults before sketch selection using the [shared default policy](default-policy.md). Use its resolved plan through first-wireframe preflight, authoring and saved review. An agent-authored treatment and ordinary approval cannot authorize a departure from the skill default.
+
 Apply the [enforced planning, composition and delivery contract](enforced-design-contract.md). Generic delegation means applying the skill fully; it does not waive configuration choices or checks. Start analytical pages with five complementary charts, default horizontal bars to at most 30% of page width, and carry applicable outcomes into saved-report review.
 
 Use the existing task-owned plan/brief, not a second approval document. Keep actual selections and their defining features from options through wireframe and build. The latest explicit user choice/correction is authoritative. Selection does not replace Microsoft's build approval.

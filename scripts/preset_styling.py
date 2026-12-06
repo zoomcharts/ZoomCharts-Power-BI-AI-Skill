@@ -4,6 +4,7 @@ import math
 import re
 import json
 from pathlib import Path
+from default_policy import facts as default_facts, resolve as resolve_default, validate_exception
 
 def literal(value):
     if isinstance(value,bool):raw=str(value).lower()
@@ -64,7 +65,7 @@ def compact_legend_height(objects,incoming):
     unit=setting(effective,'advanced','fontSizeUnit')
     return math.ceil(max(marker,font*(1 if unit=='px' else 4/3))*1.25)
 
-def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='auto',series_treatment='auto',series_color=None,legend_reason=None):
+def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='auto',series_treatment='auto',series_color=None,legend_reason=None,series_decision=None,default_resolution=None,planning_context=None):
     if preset.get('name') in ('donut-standard','pie-standard') and legend == 'show' and not (isinstance(legend_reason, str) and legend_reason.strip()):
         raise ValueError('A category legend needs --legend-reason: an explicit user request or demonstrated accessibility/readability/member-access need. Default to outside category names, values and percentages.')
     if profile not in ('standard','stacked'):raise ValueError('Profile must be standard or stacked.')
@@ -175,18 +176,39 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
         raise ValueError('Explicit label-series selection requires a supported bound multi-series product.')
     if series_treatment not in ('auto','preserve','area','line','columns'):
         raise ValueError('Unknown series treatment.')
-    single = len(series)==1 and not categorical and profile=='standard'
+    single = len(series)==1 and not categorical and profile=='standard' and not counts.get('referenceValue',0)
     eligible = preset['name'] in ('timeline-standard','timeseries-standard','line-standard')
+    actual_context=default_facts(preset['name'].removesuffix('-standard'),len(series),categorical,bool(counts.get('referenceValue',0)),profile=='stacked')
+    if planning_context is not None and (not eligible or planning_context != actual_context):
+        raise ValueError('Planning series context differs from actual bindings/profile; reassess the sketch before authoring.')
     treatment = None
+    resolved_default = None
+    if default_resolution is not None and not (eligible and single):
+        raise ValueError('Planning default resolution no longer matches the bound series/category/profile context.')
     if eligible and single:
         n=int(series[0].removeprefix('Values'))
         incoming=body.get('objects',{})
-        explicit=setting(incoming,f'series{n}','type') or setting(incoming,'seriesDefault',f'type{n}') or setting(incoming,'seriesDefault','type')
+        active_slot=setting(incoming,'seriesDefault',f'customize{n}') is True and setting(incoming,'seriesDefault',f'useDefaults{n}') is not True
+        explicit=(setting(incoming,'seriesDefault',f'type{n}') if active_slot else None) or setting(incoming,f'series{n}','type') or setting(incoming,'seriesDefault','type')
+        context=default_facts(preset['name'].removesuffix('-standard'),len(series),categorical)
+        resolved_default=resolve_default(context,series_decision)
+        if default_resolution is not None and default_resolution != resolved_default:
+            raise ValueError('Planning default resolution differs from actual bindings/exception; reconcile the plan before authoring.')
+        if series_decision is not None and series_decision['basis']=='preserve_existing' and explicit!=series_decision['treatment']:
+            raise ValueError('Preservation evidence must match the actual incoming existing treatment, including under auto.')
         if series_treatment=='preserve':
-            treatment=explicit or setting(objects,f'series{n}','type') or setting(objects,'seriesDefault','type')
+            validate_exception(series_decision,explicit)
+            if series_decision['basis']!='preserve_existing' or explicit is None:
+                raise ValueError('preserve needs a predating artifact and an actual incoming treatment.')
+            treatment=explicit
         elif series_treatment=='auto':
-            treatment=explicit if explicit in ('columns','referenceLine','area') else 'area'
-        else:treatment=series_treatment
+            # An incoming type is a setting, not proof of who chose it.
+            treatment=resolved_default['resolved_treatment']
+        else:
+            treatment=series_treatment
+            if treatment!='area':validate_exception(series_decision,treatment)
+        if treatment!=resolved_default['resolved_treatment']:
+            raise ValueError('Requested series treatment differs from the shared default/exception decision.')
         if 'seriesDefault' in objects:
             put(objects,'seriesDefault',type=treatment,**{f'type{n}':treatment,f'customize{n}':True,f'useDefaults{n}':False})
         put(objects,f'series{n}',type=treatment)
@@ -244,7 +266,7 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
             put(objects,'legend',position='bottom')
     result['resolution']={'labelSeriesPolicy':label_series,'labelledSeries':labelled,'profile':profile,'legend':setting(objects,'legend','show'),
         'labelClearanceReview':'Ordinary values/additive totals outside the terminal edge; optional segment labels fully inside with breathing room. Review smallest marks after save at intended page scale; automatic omission and placement settings are not proof.',
-        'seriesTreatment':treatment,'seriesColor':series_color,
+        'seriesTreatment':treatment,'seriesColor':series_color,'defaultResolution':resolved_default,
         'legendReason':decision,'legendException':legend_reason,'boundComparableSeries':series,'categoricalSplit':categorical,
         'limits':'Resolved configuration only; validate schema/model and review the rendered report. Existing overrides and generated series still need reconciliation.'}
     return result

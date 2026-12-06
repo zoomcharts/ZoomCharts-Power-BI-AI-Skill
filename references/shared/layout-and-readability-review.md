@@ -263,21 +263,23 @@ requires the report-authoring host's supported capture workflow.
    license bookkeeping is excluded; other formatting changes are conservative
    review triggers. Model/data, viewport or runtime changes can also invalidate
    readability without changing the fingerprint: recheck manually in those cases.
-4. For a single un-split Timeline/TimeSeries/Line series with no selected or
-   justified alternative, resolve the supported area default. Inspect defaults,
+4. For a single un-split Timeline/TimeSeries/Line series, carry the [first-wireframe
+   default resolution](default-policy.md) into authoring and saved review. Inspect defaults,
    active normalized slots, direct overrides, inheritance, boundary color and
    visible fill. Verify after save/reopen. Keep multi-series, category splits,
    chosen columns/reference treatments and intentional existing designs governed
-   by their actual semantics. An alternative line needs
-   `configuration_review.series_treatment_decision` with `treatment: "line"`,
-   `basis` (`user_selected`, `analytical` or `preserve_existing`), `scope` and
-   actual `evidence`. This records a decision, not a rendered pass.
+   by their actual semantics. Every eligible non-area treatment, including columns,
+   needs `configuration_review.series_treatment_decision` with its actual treatment,
+   scoped basis/evidence and independent source provenance. The default resolution
+   must still match saved bindings and effective treatment. An authored setting or
+   ordinary wireframe approval is not an exception. Records are not rendered passes.
 5. Carry `<panel-id>/series-treatment` into acceptance for temporal/ordered-series
    panels. Record observed shading/treatment and any valid exception. Add exact
    supported `configuration_review.runtime_checks` for saved type/inheritance/fill
    where available; never infer a setting name from another product. Run delivery
    review with the updated acceptance file. Explicit type conflicts, unscoped
-   single-series lines and zero area-fill opacity are findings, not auto-fixes.
+   single-series non-area types, stale/context-mismatched default records and zero
+   area-fill opacity are findings, not auto-fixes.
 
 For example, a typography entry may record a saved page at its intended fit size,
 all six roles, readable time-axis ticks and proportionate ranking labels, plus

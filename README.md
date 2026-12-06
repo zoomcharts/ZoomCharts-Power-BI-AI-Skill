@@ -32,6 +32,14 @@ need a working Power BI host.
 
 ## Updates
 
+### Version 2.0.0
+
+Resolves applicable defaults before the first wireframe and carries the same decision into preset generation and saved-report review. Eligible single unsplit Line, Timeline and TimeSeries charts start as areas. An agent-authored column setting, repeated plan or ordinary wireframe approval cannot authorize its own exception. User-selected treatments, independently pre-existing styling and demonstrated constraints remain supported with scoped source evidence.
+
+The distributed [default policy and portable examples](references/shared/default-policy.md) explain the new `resolve-defaults.py` step, missing/stale record checks, `resolve-preset.py --plan/--panel-id` and standalone exception input. Saved checks now cover columns as well as lines and detect changed series context. Existing task plans may need a default-resolution record; `preserve` and explicit non-area treatments need provenance. Other defaults retain their own checks. These safeguards check declared facts and consistency; they cannot authenticate quotes, inspect pixels, grant permissions or guarantee agent behavior.
+
+This is a major version because planning preflight now requires a resolution record for eligible panels, and previously accepted unproven `preserve`/non-area resolver calls must supply exception provenance. Migrate task inputs using the documented resolution step; do not silently relabel old agent decisions as user instructions. The update does not edit existing reports automatically.
+
 ### Version 1.2.0
 
 Adds portable saved-report review gates for icon backgrounds, supported derived-gradient fills, map-label density and geographic reach visibility. A supplied palette sets the base colors without disabling gradient defaults; explicit user/reference alternatives remain supported. Symbolic icons use transparent or deliberate rounded backgrounds consistent with the design. Optional overlapping map labels can be hidden at the opening view with usable identity detail; required labels remain protected. Coverage review checks actual distances, marker occlusion and overview/detail scale without prescribing fixed ring styling or enlarging reach.

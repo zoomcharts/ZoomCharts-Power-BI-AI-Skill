@@ -92,6 +92,8 @@ not a per-category target. Verify saved roles/properties and rendered distinctio
 
 ## Review and outcome continuity
 
+Before generating the first wireframe, resolve applicable defaults from inspected facts under [default policy](default-policy.md). Reuse its resolved plan in the wireframe, preset resolver and saved review. A draft treatment or general approval is not independent exception evidence; preserve only genuinely pre-existing styling. Existing plan inputs may need the new default-resolution record before preflight passes.
+
 Run the public checks from a distributed skill with Python 3 and the documented
 report-authoring prerequisites; they use skill-relative resources:
 

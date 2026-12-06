@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "skill": "zoomcharts-powerbi",
-  "version": "1.2.0",
-  "summary": "Adds saved-render review gates for icons, map labels and factual reach; treats palette, highlight and conditional colors as bases for supported gradient effects, with separate color-source observations and scoped runtime limitations.",
-  "notes_url": "https://github.com/unakosite/zoomcharts-powerbi#version-120"
+  "version": "2.0.0",
+  "summary": "Resolves defaults before the first wireframe, carries independently sourced exceptions through preset generation and saved review, and rejects self-authorized Timeline/Line/TimeSeries treatment changes, stale records and changed binding context. Includes portable workflow examples.",
+  "notes_url": "https://github.com/unakosite/zoomcharts-powerbi#version-200"
 }

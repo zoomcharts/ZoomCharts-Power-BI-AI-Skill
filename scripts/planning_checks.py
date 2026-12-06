@@ -5,6 +5,7 @@ These checks do not establish conversation evidence, visual quality or delivery.
 import math
 from design_requirements import plan_requirements
 from design_safeguards import plan_checks as safeguard_checks
+from default_policy import panel_resolution
 
 
 def text(value):
@@ -73,6 +74,10 @@ def check_plan(plan):
                         emit('UNRESOLVED_CONFIGURATION', where, 'Resolve the illustrated choice before layout, or record actual explicit delegation/skip evidence.')
 
             kind = panel.get('kind')
+            try:
+                panel_resolution(panel)
+            except (ValueError, KeyError, TypeError) as exc:
+                emit('DEFAULT_TREATMENT_PROVENANCE', where, str(exc))
             if 'runtime_visual_ids' in panel and not texts(panel['runtime_visual_ids']):
                 emit('INVALID_RUNTIME_MAPPING', where, 'runtime_visual_ids must be a nonempty list of saved visual names for the complete composition.')
             treatment = panel.get('treatment')

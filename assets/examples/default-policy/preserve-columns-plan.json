@@ -1,0 +1,67 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "data_note": "Self-contained fictional policy example, not an actual user instruction or a report template. Only one measure is supplied. Never reuse this example as task authorization. Scenario: restyle an independently existing report while preserving its original column treatment; its source visual is included.",
+  "pages": [
+    {
+      "name": "Fictional trend",
+      "coverage_exception": {
+        "kind": "source_limits",
+        "evidence": "This focused teaching example supplies only one metric and no additional analytical dimensions.",
+        "outcome_check": "Illustrate the resolved treatment without adding filler charts."
+      },
+      "panels": [
+        {
+          "id": "trend",
+          "kind": "time",
+          "title": "How does demand change?",
+          "product": "Timeline Filter",
+          "unit": "Fictional requests",
+          "x": 32,
+          "y": 128,
+          "w": 700,
+          "h": 340,
+          "data": [
+            {
+              "label": "Jan",
+              "value": 30
+            },
+            {
+              "label": "Feb",
+              "value": 45
+            },
+            {
+              "label": "Mar",
+              "value": 36
+            }
+          ],
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [],
+            "considered": [
+              "The fictional example has one unsplit measure and no supplied comparison or category split; apply its default."
+            ],
+            "evidence": "The complete fictional input is included in this file.",
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "Only these three monthly rows are supplied."
+            },
+            "series_treatment_decision": {
+              "treatment": "columns",
+              "basis": "preserve_existing",
+              "scope": "trend",
+              "evidence": "Illustrative source for this fictional scenario only; not task authorization.",
+              "source": {
+                "kind": "existing_artifact",
+                "reference": "assets/examples/default-policy/existing-timeline.json, original-trend in the fictional pre-existing-report scenario",
+                "predates_task": true
+              }
+            }
+          },
+          "treatment": "columns"
+        }
+      ]
+    }
+  ]
+}
