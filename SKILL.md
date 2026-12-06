@@ -78,6 +78,8 @@ Apply the [saved typography and series-treatment gate](references/shared/layout-
 
 Before delivery, run `review-design.py --delivery` with the approved plan, saved report and task-owned acceptance file under the [enforced contract](references/shared/enforced-design-contract.md#review-and-outcome-continuity). Keep failed and unverified outcomes visible.
 
+Apply the [plot-space, button-centering and annotation checks](references/shared/layout-and-readability-review.md#plot-space-visible-centering-and-annotation-placement) before the first wireframe and to every saved page. Inspect the plot inside its panel, visible opposing button clearances, and the placement of every extra explanation. Record their separate saved-render outcomes; configured centering, occupied containers and successful structural checks cannot pass these reviews.
+
 ```text
 python <skill>/scripts/lookup-documentation.py --visual <slug> --search <topic>
 python <skill>/scripts/lookup-defaults.py --visual <slug> --search <topic>

@@ -103,7 +103,7 @@ python -B <skill>/scripts/review-design.py --plan <task-owned>/plan.json --repor
 
 The design review returns `required_outcomes`: stable IDs for page composition,
 separate page typography, temporal/ordered-series treatments, Donut labels, width exceptions, implemented drill paths and actual/target
-treatments. Carry these IDs through corrections and final review. The acceptance
+treatments. Saved-report review also emits separate plot-space, visible button-centering and annotation-placement outcomes under the [layout evidence contract](design-safeguards.md#plot-space-centering-and-annotation-evidence). Carry these IDs through corrections and final review. The acceptance
 file has a `checks` list; each entry has `id`, `status` (`passed`, `failed`,
 `unverified`) and concrete `evidence` for passes. Unverified outcomes need a scoped
 `note` and `unverified_reason` under the [failure classification and completion rules](design-safeguards.md#failure-classification-and-completion); capability blockers also need specific evidence. Known failures cannot become unverified. Delivery mode requires saved visual mappings and all applicable outcome

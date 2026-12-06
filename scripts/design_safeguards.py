@@ -3,6 +3,7 @@ import copy
 import hashlib
 import json
 from label_control_checks import label_requirements, slicer_requirements
+from layout_content_checks import plot_requirements, annotation_evidence
 
 
 def text(value):
@@ -76,6 +77,12 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
     # These outcomes apply to agent-authored choices even without a reference.
     requirements.extend(label_requirements(name, rows, emit))
     requirements.extend(slicer_requirements(name, rows, emit))
+    requirements.extend(plot_requirements(name, rows))
+    requirements.append((f'{name}/annotation-placement',
+                         ['text_inventory', 'purpose', 'placement', 'redundancy', 'accessibility'],
+                         'Inspect every extra explanation and native textbox in the saved whole page. '
+                         'Keep necessary commentary in accessible info controls or a consistent footer; '
+                         'keep essential identification at its point of use. Record absence and scoped exceptions.'))
     style = (plan or {}).get('reference_style')
     if isinstance(style, dict):
         requirements.append((f'{name}/reference-fidelity', ['navigation', 'palette', 'surfaces', 'typography', 'spacing', 'controls'],
@@ -84,10 +91,15 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
                              'Inspect visible structural, secondary, accent and semantic palette roles; justify absent roles. Theme entries alone do not prove coverage.'))
     for row in rows:
         body = row.get('visual', {})
+        if body.get('visualType') in ('pageNavigator', 'bookmarkNavigator'):
+            requirements.append((f"{name}/{row['name']}/button-centering",
+                                 ['horizontal_clearance', 'vertical_clearance', 'content_group', 'state_consistency'],
+                                 'Inspect every rendered navigator label, including the longest label and active/inactive treatments. '
+                                 'Compare visible opposing clearances; navigator alignment settings alone do not prove centered text.'))
         if body.get('visualType') != 'actionButton':
             continue
         objects = body.get('objects', {})
-        has_text = any(text(e.get('properties', {}).get('text', {}).get('expr', {}).get('Literal', {}).get('Value', '').strip("'")) for e in objects.get('text', []))
+        has_text = any(e.get('properties', {}).get('text') for e in objects.get('text', []))
         # Include conditional/theme-inherited icon visibility conservatively. Explicitly hidden icons are excluded.
         icons = objects.get('icon', [])
         has_icon = any(e.get('properties', {}).get('show', {}).get('expr', {}).get('Literal', {}).get('Value') != 'false' for e in icons)
@@ -97,6 +109,11 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
                 aspects.append('icon_text_gap')
             requirements.append((f"{name}/{row['name']}/button-composition", aspects,
                                  'Compare with the applicable design example; where unspecified or absent, follow user guidance then skill instructions. Inspect visible text padding on every side, balanced alignment and no clipping; with an icon also inspect the internal gap. Review default and authorized hover/focus states.'))
+            requirements.append((f"{name}/{row['name']}/button-centering",
+                                 ['horizontal_clearance', 'vertical_clearance', 'content_group', 'state_consistency'],
+                                 'Compare visible left/right and top/bottom clearance within the button. '
+                                 'Center a text-only label or the combined icon-gap-label group as appropriate. '
+                                 'Alignment properties and a centered text box are not rendered evidence; explain deliberate asymmetry.'))
     # Declared compositions cover separately drawn icons/text or theme-only controls.
     for composition in (plan or {}).get('button_compositions', []):
         if composition.get('page') != name:
@@ -105,6 +122,9 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
         if not composition.get('id') or not ids or not set(ids).issubset({r['name'] for r in rows}):
             emit('error', 'BUTTON_MAPPING', f'{name}: button_compositions needs id and existing visual_ids.'); continue
         requirements.append((f"{name}/{composition['id']}/button-composition", ['text_padding', 'icon_text_gap', 'group_centering', 'vertical_alignment', 'clipping'], 'Compare the entire saved composite button with the applicable design example, otherwise user guidance then skill instructions; inspect padding, visible internal gap, alignment and clipping.'))
+        requirements.append((f"{name}/{composition['id']}/button-centering",
+                             ['horizontal_clearance', 'vertical_clearance', 'content_group', 'state_consistency'],
+                             'Inspect visible centering of the entire composite action, including icon, gap and label; explain deliberate asymmetry.'))
     for outcome_id, aspects, description in requirements:
         outcomes.append(dict(id=outcome_id, outcome=description, saved_fingerprint=digest, aspects=aspects))
         if not delivery:
@@ -132,6 +152,17 @@ def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, 
                 emit('error', 'LABEL_CLEARANCE_NOT_OBSERVED', f'{outcome_id}: describe ordinary/total boundary separation and smallest-segment insets or suppression in clearance_observation; note absent roles and scoped exceptions.')
             if outcome_id.endswith('/slicer-typography') and not text(check.get('role_comparison')):
                 emit('error', 'SLICER_ROLES_NOT_COMPARED', f'{outcome_id}: describe header-to-header and selection/date-input comparisons in role_comparison; equal numbers alone are insufficient.')
+            if outcome_id.endswith('/plot-space') and not text(check.get('plot_space_observation')):
+                emit('error', 'PLOT_SPACE_NOT_OBSERVED', f'{outcome_id}: describe the visible plot, axis-label/legend bands and reclaimed or justified whitespace; panel dimensions alone are insufficient.')
+            if outcome_id.endswith('/button-centering'):
+                if not text(check.get('centering_observation')):
+                    emit('error', 'BUTTON_CENTERING_NOT_OBSERVED', f'{outcome_id}: describe visible opposing clearances and whether text alone or the complete icon/text group is centered; settings alone are insufficient.')
+                if 'default' not in check.get('states_reviewed', []) or not text(check.get('state_scope')):
+                    emit('error', 'BUTTON_CENTERING_STATE_REVIEW', f'{outcome_id}: record default and the scope of authorized or unavailable state checks.')
+            if outcome_id.endswith('/annotation-placement'):
+                if not text(check.get('placement_observation')):
+                    emit('error', 'ANNOTATION_PLACEMENT_NOT_OBSERVED', f'{outcome_id}: describe actual note placement and essential local text, or explicitly record that extra commentary is absent.')
+                annotation_evidence(check, rows, outcome_id, emit)
             if check.get('reviewed_fingerprint') != digest:
                 emit('error', 'STALE_DESIGN_REVIEW', f'{outcome_id}: saved page/settings/theme changed or fingerprint absent; review the current saved render again.')
         elif check.get('status') == 'unverified' and not text(check.get('note')):

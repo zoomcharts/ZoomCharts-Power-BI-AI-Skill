@@ -161,6 +161,30 @@ For a self-contained fictional stack review, an observation could state: "The to
 
 Missing, stale or incomplete observations block a delivery pass. Record a scoped `unverified` limitation when inspection is unavailable; an observed failure stays failed until corrected and reobserved. Review at intended whole-page size plus a detail view when needed. The public checker validates evidence completeness/freshness, not pixels or the truth of observations. It grants no interaction permission and cannot guarantee correct agent judgment.
 
+## Plot space, centering and annotation evidence
+
+Apply the [rendered review procedure](layout-and-readability-review.md#plot-space-visible-centering-and-annotation-placement) before the first wireframe and to the final saved report. The shipped `review-design.py` adds independent saved requirements:
+
+| Outcome ID | Discovery | Additional fields for a passed record |
+|---|---|---|
+| `<page>/<visual>/plot-space` | Shipped Cartesian ZoomCharts identities and covered native Cartesian types | `plot_space_observation`: describe plot bounds, the axis-label/legend bands and avoidable space reclaimed or justified. |
+| `<page>/<visual-or-composition>/button-centering` | Native text action buttons (including expression-bound text), page/bookmark navigators, and declared `button_compositions` | `centering_observation`: compare visible opposing clearances and identify whether the label or combined icon/text group is centered; explain any intentional asymmetry. Also supply `states_reviewed` containing `default` and `state_scope` for authorized or untested states. Review every navigator label. |
+| `<page>/annotation-placement` | Every saved page, including pages without extra commentary | `placement_observation` and an `annotations` inventory covering every native textbox and any additional explanation/custom text surface identified in manual review. |
+
+All three use the existing `evidence`, intended `viewport`, full `aspects_reviewed` and current `reviewed_fingerprint` fields. Missing observations or changed saved geometry, formatting, text, bindings or theme block a pass until a fresh review. Settings such as center alignment or axis height are diagnostic inputs, not evidence of visible results. An observed mismatch stays failed, with before/after correction evidence; unavailable or unauthorized state inspection remains separately unverified. Reviewing default appearance does not require clicking a button.
+
+Each `annotations` entry has a unique existing `visual_id`, `role` (`title`, `identifier`, `label`, `legend` or `commentary`), `placement` (`point_of_use`, `footer` or `info_control`) and a specific `purpose`. An empty list is valid only when there are no native textboxes or other extra explanations. Classifying text as a title/label does not prove that classification: inspect the actual content and relationship to the analysis. Essential titles, labels and legends remain at their point of use; extra commentary belongs in an accessible info control or consistent footer. Review redundancy and keyboard/non-hover access, including notes embedded in other visuals that automatic discovery cannot find.
+
+A local `commentary` entry with `placement: "point_of_use"` additionally needs `exception_basis` (`user_requested` or `interpretation_need`), a concrete `exception_reason`, and nonempty `related_visual_ids` identifying existing related visuals. Confirm in the render that the note is visibly attached to that analysis. Neither available blank space nor a generic rationale justifies detached commentary.
+
+For example, a fictional inventory entry for an existing footer textbox could be:
+
+```json
+{"visual_id":"scopeNote","role":"commentary","placement":"footer","purpose":"Explain which cohorts have comparable reference values."}
+```
+
+The associated rendered observation must describe its actual consistent footer location and accessibility. Do not copy fictional observations as evidence. Automatic discovery is limited to known visual identities/native textboxes; add other applicable Cartesian plots, custom buttons and embedded notes manually using the same outcome IDs and evidence fields. The helper checks required records, inventory coverage and freshness; it cannot measure empty bands or glyph positions, infer semantic intent, judge screenshot pixels or establish the truth of a pass. No fixed pixel spacing or report-specific layout is prescribed.
+
 ## Failure classification and completion
 
 Carry known failures forward in task-owned acceptance records using `previous_status: "failed"` or `observed_failure: true`; do not erase them when a correction attempt fails. An observation that a required treatment is wrong is `failed`, not `unverified`, even if the remaining diagnosis is uncertain. `unverified` is for an untested state or unavailable inspection, with `unverified_reason` set to `not_tested`, `inspection_unavailable` or `capability_blocker`, plus a scoped `note`. A capability blocker also needs `blocker_evidence` naming the exact product/version or unavailable capability and the supported route that could not complete it. A blocker discovered after an observed failure does not downgrade that failure.
