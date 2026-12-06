@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "skill": "zoomcharts-powerbi",
-  "version": "1.1.0",
-  "summary": "Makes Map and Shape Map icon previews self-contained and adds scoped Desktop permission, authorization reuse and manual fallback guidance.",
+  "version": "1.1.1",
+  "summary": "Keeps Cartesian axis height at the 20 px skill default; allows minimal extra height only for demonstrated multi-row legend overflow, with orientation-aware controls and saved-render checks.",
   "notes_url": "https://github.com/unakosite/zoomcharts-powerbi#updates"
 }

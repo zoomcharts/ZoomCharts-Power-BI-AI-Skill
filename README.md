@@ -32,6 +32,8 @@ need a working Power BI host.
 
 ## Updates
 
+Version **1.1.1** keeps Cartesian axis height at the **20 px skill default**. Wrapped labels and speculative spacing no longer justify a larger axis band. Additional height is allowed only when necessary legend items demonstrably cannot fit on one readable line, using the minimum space required. Independent legend-height controls are preferred where available; axis width is kept separate. The distributed [axis-height rule](references/shared/preferred-defaults.md#axis-height-and-legend-overflow), Combo-family recipe and saved-render review carry the guidance and acceptance checks.
+
 Version **1.1.0** makes Map and Shape Map category-icon previews self-contained: map symbols and matching legend symbols use embedded SVG geometry without an external icon library. Preview checks now require the defining symbols to be visible, rather than accepting a populated map container alone.
 
 It also adds a [Desktop permission and fallback workflow](references/shared/authoring.md#desktop-permission-and-fallback). The assistant requests scoped screen/control permission when needed, reuses authorization already granted, and continues supported work with focused questions and precise manual steps if access is declined or unavailable. Checks requiring missing access remain unverified. This guidance applies across hosts with the required capabilities; it does not supply Desktop tools or bypass host approval gates.

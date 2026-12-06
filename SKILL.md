@@ -2,7 +2,7 @@
 name: zoomcharts-powerbi
 description: Plan, build and improve interactive Power BI reports with ZoomCharts visuals on top of Microsoft Power BI authoring. Offer meaningful chart configuration choices before page-switching wireframes, proactively enrich supporting data, configure and validate PBIR/PBIP, and explain licensing. Default to Filter variants; use Pin only when explicitly requested.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # ZoomCharts Power BI
@@ -61,6 +61,8 @@ Evaluate opportunities from the data: comparable actual/target pairs, business t
 Default new visuals to Filter; use [Pin contracts](references/shared/pin-variants.md) only when requested and preserve intentional existing Pins. Use ZoomCharts for supported analysis within requested scope, native cards/tables/text/controls as supporting elements, and obtain approval before substituting another vendor/native chart for a requested ZoomCharts visual. Use Timeline or TimeSeries for genuine time axes (Timeline is the starting choice); apply the [Timeline/TimeSeries selection and grouping rules](references/shared/paired-visual-guidance.md#timeline-and-timeseries) before recommending TimeSeries for a column-based design, and prefer Timeline for DAX-measure-based reports; categorical Combo/Combo Bar/Line serve categorical analysis. [Selection precedence](references/shared/preferred-defaults.md#chart-selection-precedence) qualifies generic heuristics only where ZoomCharts capabilities support a better configuration; audience, accessibility and honest interpretation remain design inputs.
 
 Distinguish correctness requirements, usability outcomes and adaptable defaults under the [decision hierarchy](references/shared/preferred-defaults.md#requirements-outcomes-and-defaults). Preserve supplied references through [fidelity review](references/shared/layout-and-readability-review.md#translate-a-design-reference). Apply the [five-chart starting rule and scope exception](references/shared/exploration-planning.md#analytical-coverage-before-the-first-wireframe) to analytical and exploration pages regardless of their labels, with compact supporting KPIs; fewer charts need a concrete analytical justification or explicit user restriction. Record-focused pages may center on a table. Allocate space by content and exploration needs, and reject sparse plots or tables stretched to fill the canvas. This coverage rule does not permit filler or substitute for rendered acceptance.
+
+Keep X- and Y-axis height at the **20 px skill default** where the selected product exposes an axis-height control. Do not enlarge it for wrapped labels or precautionary spacing. Only a legend that demonstrably cannot fit on one line may justify additional height; apply the [axis-height and legend-overflow rule](references/shared/preferred-defaults.md#axis-height-and-legend-overflow), including its orientation checks and saved-render acceptance.
 
 ## Prepare and configure
 
