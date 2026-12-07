@@ -8,7 +8,7 @@ Give Codex this prompt to install from the public GitHub repository:
 
 ```text
 Use $skill-installer to install the skill named zoomcharts-powerbi from
-https://github.com/unakosite/zoomcharts-powerbi
+https://github.com/zoomcharts/ZoomCharts-Power-BI-AI-Skill
 Install the zoomcharts-powerbi subfolder (path: zoomcharts-powerbi).
 Its SKILL.md is at zoomcharts-powerbi/SKILL.md in the repository.
 Preserve the installed name zoomcharts-powerbi. Copy the complete selected

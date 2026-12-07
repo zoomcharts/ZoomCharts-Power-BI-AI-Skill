@@ -22,7 +22,7 @@ from urllib.parse import urlsplit
 
 SKILL = "zoomcharts-powerbi"
 MANIFEST_URL = (
-    "https://raw.githubusercontent.com/unakosite/zoomcharts-powerbi/"
+    "https://raw.githubusercontent.com/zoomcharts/ZoomCharts-Power-BI-AI-Skill/"
     "main/references/catalog/release.json"
 )
 MAX_BYTES = 16384
@@ -57,8 +57,8 @@ def validate_manifest(data):
         raise ValueError("Invalid notes URL")
     url = urlsplit(notes)
     if (url.scheme != "https" or url.netloc != "github.com" or url.query
-            or not (url.path == "/unakosite/zoomcharts-powerbi"
-                    or url.path.startswith("/unakosite/zoomcharts-powerbi/"))
+            or not (url.path == "/zoomcharts/ZoomCharts-Power-BI-AI-Skill"
+                    or url.path.startswith("/zoomcharts/ZoomCharts-Power-BI-AI-Skill/"))
             or any(char.isspace() or ord(char) < 32 for char in notes)):
         raise ValueError("Notes must link to the public skill repository")
     # Ignore unknown fields rather than forwarding arbitrary remote data.
