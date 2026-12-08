@@ -1,8 +1,8 @@
 ---
-name: zoomcharts-powerbi
+name: zoomcharts-reporting-skill
 description: Plan, build and improve interactive Power BI reports with ZoomCharts visuals on top of Microsoft Power BI authoring. Offer meaningful chart configuration choices before page-switching wireframes, proactively enrich supporting data, configure and validate PBIR/PBIP, and explain licensing. Default to Filter variants; use Pin only when explicitly requested.
 metadata:
-  version: "4.0.1"
+  version: "5.0.0"
 ---
 
 # ZoomCharts Reporting Skill

@@ -20,9 +20,9 @@ import urllib.request
 from urllib.parse import urlsplit
 
 
-SKILL = "zoomcharts-powerbi"
+SKILL = "zoomcharts-reporting-skill"
 MANIFEST_URL = (
-    "https://raw.githubusercontent.com/zoomcharts/ZoomCharts-Power-BI-AI-Skill/"
+    "https://raw.githubusercontent.com/zoomcharts/ZoomCharts-Reporting-Skill/"
     "main/references/catalog/release.json"
 )
 MAX_BYTES = 16384
@@ -57,8 +57,8 @@ def validate_manifest(data):
         raise ValueError("Invalid notes URL")
     url = urlsplit(notes)
     if (url.scheme != "https" or url.netloc != "github.com" or url.query
-            or not (url.path == "/zoomcharts/ZoomCharts-Power-BI-AI-Skill"
-                    or url.path.startswith("/zoomcharts/ZoomCharts-Power-BI-AI-Skill/"))
+            or not (url.path == "/zoomcharts/ZoomCharts-Reporting-Skill"
+                    or url.path.startswith("/zoomcharts/ZoomCharts-Reporting-Skill/"))
             or any(char.isspace() or ord(char) < 32 for char in notes)):
         raise ValueError("Notes must link to the public skill repository")
     # Ignore unknown fields rather than forwarding arbitrary remote data.
@@ -83,7 +83,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def fetch_manifest():
     # Fixed public endpoint: no tokens, report content, paths or query parameters.
     request = urllib.request.Request(MANIFEST_URL, headers={
-        "User-Agent": "zoomcharts-powerbi-update-check/1",
+        "User-Agent": "zoomcharts-reporting-skill-update-check/1",
         "Accept": "application/json",
     })
     with urllib.request.build_opener(NoRedirect()).open(

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "skill": "zoomcharts-powerbi",
-  "version": "4.0.1",
-  "summary": "Uses ZoomCharts Reporting Skill as the public name, describes Microsoft Power BI compatibility in the README and includes the Microsoft and Power BI trademark notice in both the README and license. Technical identifiers, license terms and report authoring behavior remain unchanged.",
-  "notes_url": "https://github.com/zoomcharts/ZoomCharts-Power-BI-AI-Skill#version-401"
+  "skill": "zoomcharts-reporting-skill",
+  "version": "5.0.0",
+  "summary": "Renames the technical skill identifier and installation folder to zoomcharts-reporting-skill, matching ZoomCharts Reporting Skill and its canonical repository. Updates invocations, package paths, manifests and update-check identity; includes migration guidance for existing installations.",
+  "notes_url": "https://github.com/zoomcharts/ZoomCharts-Reporting-Skill#version-500"
 }

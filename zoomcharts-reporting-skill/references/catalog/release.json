@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "skill": "zoomcharts-reporting-skill",
+  "version": "5.0.0",
+  "summary": "Renames the technical skill identifier and installation folder to zoomcharts-reporting-skill, matching ZoomCharts Reporting Skill and its canonical repository. Updates invocations, package paths, manifests and update-check identity; includes migration guidance for existing installations.",
+  "notes_url": "https://github.com/zoomcharts/ZoomCharts-Reporting-Skill#version-500"
+}

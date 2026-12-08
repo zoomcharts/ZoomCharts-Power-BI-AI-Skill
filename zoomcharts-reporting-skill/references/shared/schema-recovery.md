@@ -16,10 +16,10 @@ For `visualContainer/2.14.0/schema.json`, release `2.159.1231.0` contains the ex
 
 ## Recover from a fresh public download
 
-Unzip the public skill ZIP. From the directory containing `zoomcharts-powerbi`, run the following PowerShell commands. Choose an output directory that does not exist; existing directories are never reused, overwritten or removed.
+Unzip the public skill ZIP. From the directory containing `zoomcharts-reporting-skill`, run the following PowerShell commands. Choose an output directory that does not exist; existing directories are never reused, overwritten or removed.
 
 ```powershell
-$skillRoot = (Resolve-Path '.\zoomcharts-powerbi').Path
+$skillRoot = (Resolve-Path '.\zoomcharts-reporting-skill').Path
 $recoveryRoot = Join-Path (Get-Location) 'microsoft-schema-2.159.1231.0'
 python "$skillRoot/scripts/recover-desktop-schemas.py" --version 2.159.1231.0 --schema 'https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json' --output "$recoveryRoot"
 if ($LASTEXITCODE -ne 0) { throw 'Recovery failed; inspect recovery.json and commands.json.' }

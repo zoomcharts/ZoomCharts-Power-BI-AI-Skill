@@ -39,7 +39,7 @@ The ZoomCharts Python lookup and planning helpers use Python's standard library 
 
 ## Claude Code desktop
 
-Install the complete skill at `~/.claude/skills/zoomcharts-powerbi/` or `<project>/.claude/skills/zoomcharts-powerbi/`; see [installation](INSTALL.md#claude-code-desktop). Use the built-in HTML Browser preview for illustrated cards and wireframes. Cards offer copy-selection when direct messaging is unavailable; clipboard denial leaves selectable text for manual copy. The user must paste and send the choice in chat. See the distributed [host presentation guidance](zoomcharts-powerbi/references/shared/host-presentation.md) for verification and supported fallbacks.
+Install the complete skill at `~/.claude/skills/zoomcharts-reporting-skill/` or `<project>/.claude/skills/zoomcharts-reporting-skill/`; see [installation](INSTALL.md#claude-code-desktop). Use the built-in HTML Browser preview for illustrated cards and wireframes. Cards offer copy-selection when direct messaging is unavailable; clipboard denial leaves selectable text for manual copy. The user must paste and send the choice in chat. See the distributed [host presentation guidance](zoomcharts-reporting-skill/references/shared/host-presentation.md) for verification and supported fallbacks.
 
 Configure Microsoft's separate `powerbi-authoring` plugin and semantic-model MCP tools in Claude Code using its current official host-specific setup. An existing Codex installation or authenticated connection does not configure Claude. Check the actual CLI, file/model access and preview capabilities; keep Microsoft plugin files unmodified. Windows remains necessary for local Power BI Desktop work. This preview support is not end-to-end certification of Claude Desktop authoring.
 
