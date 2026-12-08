@@ -1,6 +1,6 @@
-# ZoomCharts Power BI skill
+# ZoomCharts Reporting Skill
 
-An AI workflow for planning, building and reviewing interactive Power BI reports with ZoomCharts visuals. It adds ZoomCharts configuration guidance, planning illustrations, product metadata and validation helpers to Microsoft's Power BI authoring workflows.
+An AI workflow compatible with Microsoft Power BI for planning, building and reviewing interactive reports with ZoomCharts visuals. It adds ZoomCharts configuration guidance, planning illustrations, product metadata and validation helpers to Microsoft's Power BI authoring workflows.
 
 Use it to choose charts for a business question, plan exploration and drill paths, prepare supporting data, configure visuals in PBIR/PBIP projects and review the resulting report. New visuals default to Filter variants; Pin variants are used when explicitly requested.
 
@@ -33,6 +33,10 @@ need a working Power BI host.
 ```
 
 ## Updates
+
+### Version 4.0.1
+
+Uses **ZoomCharts Reporting Skill** as the public name in the README, installation guide, skill entry point and skill-picker display name. The README describes compatibility with Microsoft Power BI and includes the same Microsoft and Power BI trademark notice as the license. The technical skill identifier and installation folder remain `zoomcharts-powerbi`, so existing invocations and paths continue to work. License terms and report authoring behavior are unchanged.
 
 ### Version 4.0.0
 
@@ -111,3 +115,7 @@ Microsoft's Power BI authoring workflows remain separate and unmodified. Start w
 ZoomCharts visuals and Microsoft products have their own licensing and access requirements. Sharing these skill files does not transfer commercial entitlements. Consult [ZoomCharts licensing](https://www.zoomcharts.com/en/microsoft-power-bi-custom-visuals/pricing/) for current terms.
 
 The skill is governed by the [ZoomCharts Reporting Skill License](LICENSE.md), also included in the installable package. It permits commercial and client report work and limited private sharing of unchanged skill copies within your own organization’s ChatGPT workspace. Retain the license and copyright notices with each copy. See the full terms for restrictions, separate visual entitlements, report outputs and trademarks.
+
+## Trademarks
+
+Microsoft and Power BI are trademarks of the Microsoft group of companies. The reference to Microsoft Power BI identifies the platform for which the Skill is intended. ZoomCharts publishes the Skill independently of Microsoft.

@@ -1,4 +1,4 @@
-# Install the ZoomCharts Power BI skill
+# Install ZoomCharts Reporting Skill
 
 Read [PREREQUISITES.md](PREREQUISITES.md) and the [ZoomCharts Reporting Skill License](LICENSE.md) first. Retain `LICENSE.md` and the copyright notices with every installed or otherwise permitted copy. These steps install guidance and helper files. Microsoft tools, account connections and Power BI Desktop require separate setup.
 
