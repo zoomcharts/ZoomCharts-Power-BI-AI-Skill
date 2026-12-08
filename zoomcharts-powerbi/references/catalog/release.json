@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "skill": "zoomcharts-powerbi",
-  "version": "3.0.0",
-  "summary": "Publishes the skill from the ZoomCharts repository with matching installation and update-check links; retains companion-license terms, breadcrumb review, dedicated installable packaging, Graph examples, visual-version coverage and explicit approval for proposed page-size changes.",
-  "notes_url": "https://github.com/zoomcharts/ZoomCharts-Power-BI-AI-Skill#version-300"
+  "version": "4.0.0",
+  "summary": "Adds the ZoomCharts Reporting Skill License to the repository and installable package; permits commercial and client report work and limits unchanged-copy sharing to users within the same organization’s ChatGPT workspace, subject to the full license.",
+  "notes_url": "https://github.com/zoomcharts/ZoomCharts-Power-BI-AI-Skill#version-400"
 }

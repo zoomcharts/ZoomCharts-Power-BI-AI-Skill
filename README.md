@@ -8,6 +8,8 @@ Report pages start at **1920 × 1080**. If the assistant proposes another size, 
 
 ## Get started
 
+Read the [ZoomCharts Reporting Skill License](LICENSE.md) before downloading or installing. The same license is included in the installable package.
+
 1. Check [prerequisites](PREREQUISITES.md). The Microsoft Power BI authoring skills and their tools are installed separately.
 2. Follow [installation instructions](INSTALL.md) for Codex or Claude Code desktop.
 3. Ask the assistant to use `zoomcharts-powerbi` for your report task.
@@ -31,6 +33,14 @@ need a working Power BI host.
 ```
 
 ## Updates
+
+### Version 4.0.0
+
+Adds the complete [ZoomCharts Reporting Skill License](LICENSE.md) at the repository root and inside the installable `zoomcharts-powerbi/` package. Installation and update instructions retain `LICENSE.md` with the skill, and current legal notices link to the full terms.
+
+The license expressly permits report creation, editing and review for commercial and client work. Unchanged skill copies may be shared privately with users within the same organization’s ChatGPT workspace; other distribution and modification are restricted subject to the license’s exceptions. Visual entitlements remain separate, and report outputs may be shared and commercially used subject to applicable third-party terms. See the license for the full scope and trademark notice.
+
+This is a major version because permitted sharing is narrower than in 3.0.0. Older release notes below describe their historical terms; the current package is governed by `LICENSE.md`. Report authoring behavior is unchanged.
 
 ### Version 3.0.0
 
@@ -84,6 +94,7 @@ Installing this skill does not install Power BI Desktop, Microsoft authoring too
 
 | Path | Purpose |
 | --- | --- |
+| `LICENSE.md` and `zoomcharts-powerbi/LICENSE.md` | Full skill license retained in the repository and installable package |
 | `zoomcharts-powerbi/SKILL.md` | Installable entry point and workflow routing |
 | `zoomcharts-powerbi/agents/` | Host presentation metadata |
 | `zoomcharts-powerbi/assets/` | Planning illustrations, presets and examples |
@@ -99,4 +110,4 @@ Microsoft's Power BI authoring workflows remain separate and unmodified. Start w
 
 ZoomCharts visuals and Microsoft products have their own licensing and access requirements. Sharing these skill files does not transfer commercial entitlements. Consult [ZoomCharts licensing](https://www.zoomcharts.com/en/microsoft-power-bi-custom-visuals/pricing/) for current terms.
 
-This skill is copyrighted by ZoomCharts and provided as a companion to a ZoomCharts Drill Down Visuals license. Noncommercial sharing of complete, unchanged copies is permitted with all notices and terms included. Commercial distribution, resale, sublicensing, modification and distribution of modified copies require prior written consent from ZoomCharts. These restrictions apply to the skill itself; reports created with it remain subject to the applicable product licenses. See [Copyright and permitted use](zoomcharts-powerbi/SKILL.md#copyright-and-permitted-use) for the full terms.
+The skill is governed by the [ZoomCharts Reporting Skill License](LICENSE.md), also included in the installable package. It permits commercial and client report work and limited private sharing of unchanged skill copies within your own organization’s ChatGPT workspace. Retain the license and copyright notices with each copy. See the full terms for restrictions, separate visual entitlements, report outputs and trademarks.

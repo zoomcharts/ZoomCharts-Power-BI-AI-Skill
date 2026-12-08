@@ -97,8 +97,9 @@ nesting level.
 An update notification grants no installation permission. If the user asks to
 update, record the installed version, obtain a reviewed source revision, compare
 the existing files, and preserve local modifications before replacing only
-`SKILL.md`, `agents/`, `assets/`, `references/` and `scripts/`. Keep backups outside
-the skill folder. Update only the intended installation, not every detected host.
+`SKILL.md`, `LICENSE.md`, `agents/`, `assets/`, `references/` and `scripts/`.
+Retain the license and copyright notices with each copy. Keep backups outside the
+skill folder. Update only the intended installation, not every detected host.
 Do not overwrite a plugin-managed or account-synced installation with this route.
 
 Finish any active report task with its existing guidance before replacing the

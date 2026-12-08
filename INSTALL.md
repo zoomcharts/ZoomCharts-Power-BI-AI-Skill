@@ -1,6 +1,6 @@
 # Install the ZoomCharts Power BI skill
 
-Read [PREREQUISITES.md](PREREQUISITES.md) first. These steps install guidance and helper files. Microsoft tools, account connections and Power BI Desktop require separate setup.
+Read [PREREQUISITES.md](PREREQUISITES.md) and the [ZoomCharts Reporting Skill License](LICENSE.md) first. Retain `LICENSE.md` and the copyright notices with every installed or otherwise permitted copy. These steps install guidance and helper files. Microsoft tools, account connections and Power BI Desktop require separate setup.
 
 ## Option 1: Ask Codex to install from GitHub
 
@@ -25,7 +25,7 @@ Select the dedicated `zoomcharts-powerbi/` subfolder, never the repository root.
 
 ## Option 2: Install a downloaded copy manually
 
-Download the repository using GitHub's **Code > Download ZIP**, or use a public skill ZIP. Extract it locally. Select the inner `zoomcharts-powerbi/` directory containing `SKILL.md` and the four supporting directories; a GitHub download commonly adds a branch name to the outer directory.
+Download the repository using GitHub's **Code > Download ZIP**, or use a public skill ZIP. Extract it locally. Select the inner `zoomcharts-powerbi/` directory containing `SKILL.md`, `LICENSE.md` and the four supporting directories; a GitHub download commonly adds a branch name to the outer directory.
 
 Choose one scope:
 
@@ -43,7 +43,7 @@ The following Windows PowerShell example copies only skill content to user scope
 $skillSource = (Resolve-Path -LiteralPath 'C:\Downloads\REPOSITORY-main\zoomcharts-powerbi').Path
 $skillTarget = Join-Path $env:USERPROFILE '.agents\skills\zoomcharts-powerbi'
 $legacyTarget = Join-Path $env:USERPROFILE '.codex\skills\zoomcharts-powerbi'
-$skillParts = @('SKILL.md', 'agents', 'assets', 'references', 'scripts')
+$skillParts = @('SKILL.md', 'LICENSE.md', 'agents', 'assets', 'references', 'scripts')
 
 foreach ($part in $skillParts) {
     if (-not (Test-Path -LiteralPath (Join-Path $skillSource $part))) {
@@ -60,11 +60,11 @@ foreach ($part in $skillParts) {
 Write-Output "Installed skill files to $skillTarget"
 ```
 
-For project scope, copy those same five items to the project destination instead. Keep user guides, `.git`, caches and generated outputs out of the installed skill directory. Use a reviewed download with generated caches excluded from the skill directories.
+For project scope, copy those same six items to the project destination instead. Keep user guides, `.git`, caches and generated outputs out of the installed skill directory. Use a reviewed download with generated caches excluded from the skill directories.
 
 ## Claude Code desktop
 
-Claude Code supports the same `SKILL.md` and supporting resources; no conversion of chart guidance is required. Use the contents of the dedicated `zoomcharts-powerbi/` repository subfolder. Copy only `SKILL.md`, `agents/`, `assets/`, `references/` and `scripts/` into one scope:
+Claude Code supports the same `SKILL.md` and supporting resources; no conversion of chart guidance is required. Use the contents of the dedicated `zoomcharts-powerbi/` repository subfolder. Copy only `SKILL.md`, `LICENSE.md`, `agents/`, `assets/`, `references/` and `scripts/` into one scope:
 
 | Scope | Destination |
 | --- | --- |
@@ -116,7 +116,7 @@ The standalone skill includes a **notification-only update check** for Codex and
 
 See the distributed [update-check guide](zoomcharts-powerbi/references/shared/updates.md) for statuses, cache locations, privacy, disable/force options and verification. Set `ZOOMCHARTS_UPDATE_CHECK=off` in the host's environment, or ask the assistant to skip checking, to disable it. Existing installations need one manual update to acquire the checker. Until the initial manifest is published to the public stable channel, a network check can report `unavailable`.
 
-To update, record the installed version/ref, preserve local changes and replace only reviewed skill content after comparison. The installer may refuse an existing destination; do not delete it blindly to bypass that check. Finish active report work before replacement and use a fresh chat for work that needs the new guidance.
+To update, record the installed version/ref, preserve local changes and replace only reviewed skill content, including `LICENSE.md`, after comparison. The installer may refuse an existing destination; do not delete it blindly to bypass that check. Finish active report work before replacement and use a fresh chat for work that needs the new guidance.
 
 To remove it, use the host's supported disable/remove mechanism, or remove only the confirmed `zoomcharts-powerbi` skill directory after preserving any edits. This does not uninstall Power BI or the Microsoft tools.
 

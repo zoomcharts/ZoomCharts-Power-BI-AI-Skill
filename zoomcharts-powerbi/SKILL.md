@@ -2,7 +2,7 @@
 name: zoomcharts-powerbi
 description: Plan, build and improve interactive Power BI reports with ZoomCharts visuals on top of Microsoft Power BI authoring. Offer meaningful chart configuration choices before page-switching wireframes, proactively enrich supporting data, configure and validate PBIR/PBIP, and explain licensing. Default to Filter variants; use Pin only when explicitly requested.
 metadata:
-  version: "3.0.0"
+  version: "4.0.0"
 ---
 
 # ZoomCharts Power BI
@@ -118,16 +118,6 @@ Verify the complete deliverable in its [intended delivery folder](references/sha
 
 ## Copyright and permitted use
 
-Copyright © ZoomCharts, SIA “Data Visualization Software Lab”. All rights reserved except as expressly permitted below.
+Copyright © 2026 SIA “Data Visualization Software Lab” (ZoomCharts). All rights reserved except as expressly granted in the [ZoomCharts Reporting Skill License](LICENSE.md).
 
-This skill is provided as a companion to a ZoomCharts Drill Down Visuals license. Use of the skill together with ZoomCharts Drill Down Visuals is subject to the applicable license terms. Possession or distribution of this skill does not grant or transfer a license to the visuals.
-
-You may install and use this skill to create, edit and review Power BI reports within your applicable licensing rights.
-
-You may share complete, unchanged copies of this skill for noncommercial purposes, provided all copyright notices and these terms remain included.
-
-You may not sell, resell, sublicense, or distribute this skill for commercial purposes, whether separately or as part of another product or service, without prior written consent from ZoomCharts.
-
-You may not modify this skill, create derivative versions, or distribute modified copies without prior written consent from ZoomCharts.
-
-These restrictions apply to the skill itself. They do not prohibit commercial use of reports created with the skill, subject to the applicable ZoomCharts, Microsoft and third-party license terms.
+The complete license is shipped in `LICENSE.md`; retain it and the copyright notices with each copy. It covers permitted report authoring, private sharing within your own organization’s ChatGPT workspace, restrictions on the skill and its files, separate visual entitlements, report outputs and trademarks.
